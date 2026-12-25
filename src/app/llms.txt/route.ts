@@ -1,6 +1,7 @@
 import { absoluteUrl, getPosts, SITE_URL } from '@/lib/cms'
 import { getPayloadClient } from '@/lib/payload'
 import { CODE_PAGE_GROUPS } from '@/lib/site-pages'
+import { keywordsOf, tagsOf } from '@/lib/tags'
 
 export const dynamic = 'force-dynamic'
 
@@ -42,7 +43,8 @@ export async function GET() {
     if (posts.length) {
       lines.push('## Blog', '', `Feed: ${absoluteUrl('/blog/rss.xml')}`, '')
       for (const post of posts) {
-        lines.push(`- [${clean(post.title)}](${absoluteUrl(`/blog/${post.slug}`)}): ${clean(post.excerpt)}`)
+        const topics = [...new Set([...keywordsOf(post), ...tagsOf(post.tags).map((t) => t.tag)])].map(clean).join(', ')
+        lines.push(`- [${clean(post.title)}](${absoluteUrl(`/blog/${post.slug}`)}): ${clean(post.excerpt)}${topics ? ` Topics: ${topics}.` : ''}`)
       }
       lines.push('')
     }

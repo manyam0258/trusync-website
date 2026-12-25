@@ -15,3 +15,9 @@ export const TextRowLabel = () => {
   const tag = data?.kind === 'url' ? 'Link: ' : data?.kind === 'image' ? 'Image: ' : data?.kind === 'alt' ? 'Image description: ' : ''
   return <span>{tag + (v.length > 80 ? `${v.slice(0, 80)}…` : v || '(empty: original text is used)')}</span>
 }
+
+/** Shows the tag itself instead of "Tag 01". */
+export const TagRowLabel = () => {
+  const { data } = useRowLabel<{ tag?: string }>()
+  return <span>{data?.tag || 'New tag'}</span>
+}

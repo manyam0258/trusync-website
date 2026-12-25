@@ -6,7 +6,7 @@ import { pageBlocks } from '../blocks'
 import { slugField } from '../fields/slug'
 import { previewBreakpoints, previewUrl } from '../lib/preview'
 import { revalidateOnChange, revalidateOnDelete } from '../hooks/revalidate'
-import { redirectOnSlugChange } from '../hooks/slugRedirect'
+import { redirectOnSlugChange, rememberLiveSlug } from '../hooks/slugRedirect'
 
 /** First path segments that belong to the application and cannot be used for CMS pages. */
 const RESERVED = ['admin', 'api', 'blog', 'preview', 'draft', 'llms.txt', 'robots.txt', 'sitemap.xml', '_next']
@@ -49,6 +49,7 @@ export const Pages: CollectionConfig = {
         }
         return data
       },
+      rememberLiveSlug('pages'),
     ],
     afterChange: [revalidateOnChange(''), redirectOnSlugChange('pages', '')],
     afterDelete: [revalidateOnDelete('')],

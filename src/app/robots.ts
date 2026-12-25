@@ -8,6 +8,9 @@ import { SITE_URL } from '@/lib/cms'
  */
 const PRIVATE = ['/api/', '/admin', '/preview']
 
+/** Uploaded pictures and videos live under /api/, but search engines and link previews need to load them. */
+const PUBLIC = ['/', '/api/media/file/', '/api/videos/file/']
+
 const AI_AGENTS = [
   'GPTBot', // OpenAI training and ChatGPT
   'OAI-SearchBot', // ChatGPT search
@@ -25,8 +28,8 @@ const AI_AGENTS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: PRIVATE },
-      { userAgent: AI_AGENTS, allow: '/', disallow: PRIVATE },
+      { userAgent: '*', allow: PUBLIC, disallow: PRIVATE },
+      { userAgent: AI_AGENTS, allow: PUBLIC, disallow: PRIVATE },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

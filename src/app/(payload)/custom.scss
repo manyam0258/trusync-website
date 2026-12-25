@@ -1,0 +1,259 @@
+/* TruSync changes to the admin. Colors and spacing come from Payload's own variables, so dark mode works too. */
+
+/* ---- Images library: a grid of large pictures instead of a table of file details ---- */
+.collection-list--media {
+  .table {
+    overflow: visible;
+
+    table,
+    tbody {
+      display: block;
+      width: 100%;
+    }
+
+    thead {
+      display: block;
+      margin-bottom: calc(var(--base) * 0.75);
+
+      tr {
+        display: flex;
+        align-items: center;
+        gap: var(--base);
+      }
+
+      th {
+        padding: 0;
+        min-width: 0;
+      }
+    }
+
+    tbody {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: var(--base);
+    }
+
+    tbody tr {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--theme-elevation-150);
+      border-radius: var(--style-radius-m);
+      background: var(--theme-elevation-0);
+
+      &:hover,
+      &:focus-within {
+        border-color: var(--theme-elevation-400);
+      }
+    }
+
+    tbody td {
+      display: block;
+      min-width: 0;
+      padding: 0 calc(var(--base) * 0.75) calc(var(--base) * 0.5);
+      overflow-wrap: anywhere;
+    }
+
+    /* The tick box sits on the corner of the picture. */
+    tbody td.cell-_select {
+      position: absolute;
+      z-index: 1;
+      top: calc(var(--base) * 0.5);
+      left: calc(var(--base) * 0.5);
+      padding: calc(var(--base) * 0.25);
+      border-radius: var(--style-radius-s);
+      background: var(--theme-elevation-0);
+    }
+
+    tbody td.cell-filename {
+      padding: 0;
+
+      a,
+      button {
+        display: block;
+        width: 100%;
+        text-align: left;
+        text-decoration: none;
+      }
+    }
+
+    .file {
+      display: block;
+    }
+
+    .file__thumbnail {
+      display: block;
+      width: 100%;
+      max-width: none;
+      height: auto;
+      min-height: 0;
+      max-height: none;
+      aspect-ratio: 4 / 3;
+      border-radius: 0;
+      background: var(--theme-elevation-50);
+
+      img {
+        /* The whole picture, never cropped. */
+        object-fit: contain;
+      }
+    }
+
+    .file__filename {
+      display: block;
+      margin: 0;
+      padding: calc(var(--base) * 0.5) calc(var(--base) * 0.75);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+  }
+}
+
+/* ---- One image: the picture fills the page, the file details become one line under it ---- */
+.collection-edit--media .file-details {
+  header {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .file-details__thumbnail {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    max-height: none;
+    background: var(--theme-elevation-50);
+
+    img {
+      width: 100%;
+      height: auto;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+  }
+
+  .file-details__main-detail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--base);
+    padding: calc(var(--base) * 0.6) calc(var(--base) * 0.8);
+  }
+
+  .file-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--base) * 0.25) var(--base);
+  }
+}
+
+/* ---- Videos library ---- */
+.ts-video-preview {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  margin-bottom: var(--base);
+  border-radius: var(--style-radius-m);
+  background: #000;
+}
+
+/* ---- Share preview (SEO tab) and keyword check (Keywords tab) ---- */
+.ts-share,
+.ts-check {
+  margin-bottom: calc(var(--base) * 1.5);
+
+  h3 {
+    margin: 0 0 calc(var(--base) * 0.25);
+  }
+}
+
+.ts-share__help,
+.ts-check__help {
+  max-width: 65ch;
+  margin: 0 0 calc(var(--base) * 0.75);
+  color: var(--theme-elevation-600);
+}
+
+.ts-share__card {
+  max-width: 520px;
+  overflow: hidden;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-m);
+  background: var(--theme-elevation-0);
+
+  img,
+  .ts-share__empty {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .ts-share__empty {
+    display: grid;
+    place-items: center;
+    padding: var(--base);
+    text-align: center;
+    background: var(--theme-elevation-50);
+    color: var(--theme-elevation-600);
+  }
+}
+
+.ts-share__text {
+  display: grid;
+  gap: calc(var(--base) * 0.2);
+  padding: calc(var(--base) * 0.75);
+
+  span {
+    color: var(--theme-elevation-600);
+    font-size: 0.9em;
+  }
+
+  strong {
+    font-size: 1.1em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    color: var(--theme-elevation-600);
+  }
+}
+
+.ts-check {
+  ul {
+    max-width: 520px;
+    margin: calc(var(--base) * 0.5) 0 var(--base);
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: calc(var(--base) * 0.5);
+    padding: calc(var(--base) * 0.35) 0;
+    border-bottom: 1px solid var(--theme-elevation-100);
+
+    span {
+      width: 1em;
+      text-align: center;
+    }
+
+    em {
+      margin-left: auto;
+      font-style: normal;
+      color: var(--theme-elevation-600);
+    }
+  }
+
+  .is-ok span,
+  .is-ok em {
+    color: var(--theme-success-600);
+  }
+}

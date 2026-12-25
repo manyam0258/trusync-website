@@ -1,4 +1,5 @@
 import { absoluteUrl, getPosts, SITE_URL } from '@/lib/cms'
+import { tagsOf } from '@/lib/tags'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,12 +11,16 @@ export async function GET() {
   const items = posts
     .map((post) => {
       const url = absoluteUrl(`/blog/${post.slug}`)
+      const topics = [
+        ...((post.categories ?? []) as unknown[]).map((c) => (c as { title?: string } | null)?.title),
+        ...tagsOf(post.tags).map((t) => t.tag),
+      ].filter(Boolean)
       return `    <item>
       <title>${esc(post.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date((post.publishedAt as string) || (post.createdAt as string)).toUTCString()}</pubDate>
-      <description>${esc(post.excerpt)}</description>
+      <description>${esc(post.excerpt)}</description>${topics.map((t) => `\n      <category>${esc(t)}</category>`).join('')}
     </item>`
     })
     .join('\n')

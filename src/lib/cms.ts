@@ -1,9 +1,12 @@
 import { draftMode } from 'next/headers'
 import { permanentRedirect, redirect } from 'next/navigation'
+import type { Where } from 'payload'
 
 import { getPayloadClient } from './payload'
 import { serverUrl } from './server-url'
+import { richTextToPlain } from './rich-text'
 import { isSafeRedirectTarget } from './safe-url'
+import { tagsOf } from './tags'
 
 export const SITE_URL = serverUrl()
 export const SITE_NAME = 'TruSync'
@@ -68,13 +71,18 @@ export async function getPosts({
   page = 1,
   limit = POSTS_PER_PAGE,
   categoryId,
-}: { page?: number; limit?: number; categoryId?: number | string } = {}) {
+  tagSlug,
+}: { page?: number; limit?: number; categoryId?: number | string; tagSlug?: string } = {}) {
   const payload = await getPayloadClient()
   const result = await payload.find({
     collection: 'posts',
-    where: categoryId
-      ? { and: [{ _status: { equals: 'published' } }, { categories: { contains: categoryId } }] }
-      : { _status: { equals: 'published' } },
+    where: {
+      and: [
+        { _status: { equals: 'published' } },
+        ...(categoryId ? [{ categories: { contains: categoryId } }] : []),
+        ...(tagSlug ? [{ 'tags.slug': { equals: tagSlug } }] : []),
+      ],
+    },
     sort: '-publishedAt',
     page,
     limit,
@@ -95,28 +103,118 @@ export async function getCategoryBySlug(slug: string) {
   return docs[0] ?? null
 }
 
-export async function getRelatedPosts(post: { id: number | string; relatedPosts?: unknown; categories?: unknown }, max = 3) {
+/** Every tag used on a published post, most used first. */
+export async function getTags(): Promise<{ tag: string; slug: string; count: number }[]> {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'posts',
+    where: { _status: { equals: 'published' } },
+    limit: 1000,
+    depth: 0,
+    pagination: false,
+    select: { tags: true },
+  })
+  const all = new Map<string, { tag: string; slug: string; count: number }>()
+  for (const doc of docs) {
+    for (const t of tagsOf(doc.tags)) {
+      const entry = all.get(t.slug)
+      if (entry) entry.count++
+      else all.set(t.slug, { ...t, count: 1 })
+    }
+  }
+  return [...all.values()].sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag))
+}
+
+export const MAX_QUERY = 100
+
+/** The search box text, trimmed and shortened. */
+export const cleanQuery = (value: unknown): string =>
+  (typeof value === 'string' ? value : '').replace(/\s+/g, ' ').trim().slice(0, MAX_QUERY)
+
+/**
+ * Searches published blog posts only. Every word must appear somewhere in the post (title, summary, text, FAQ,
+ * tags, keywords) or in its category name. Matches in the title count most, then tags and keywords, then the summary.
+ */
+export async function searchPosts(query: string, page = 1, limit = POSTS_PER_PAGE) {
+  const terms = [...new Set(cleanQuery(query).toLowerCase().split(' ').filter(Boolean))].slice(0, 8)
+  if (!terms.length) return { docs: [], totalPages: 0, totalDocs: 0, page: 1 }
+  const payload = await getPayloadClient()
+  const matches = await payload.find({
+    collection: 'posts',
+    where: {
+      and: [
+        { _status: { equals: 'published' } },
+        ...terms.map((t): Where => ({ or: [{ searchText: { contains: t } }, { 'categories.title': { contains: t } }] })),
+      ],
+    },
+    sort: '-publishedAt',
+    limit: 500,
+    depth: 0,
+    pagination: false,
+    select: { title: true, excerpt: true, tags: true, focusKeyword: true, keywords: true },
+  })
+  const has = (text: unknown, term: string) => String(text ?? '').toLowerCase().includes(term)
+  const ranked = matches.docs
+    .map((d) => {
+      const labels = [d.focusKeyword, ...((d.keywords as string[] | null) ?? []), ...tagsOf(d.tags).map((t) => t.tag)].join(' ')
+      const score = terms.reduce((n, t) => n + (has(d.title, t) ? 4 : 0) + (has(labels, t) ? 2 : 0) + (has(d.excerpt, t) ? 1 : 0), 0)
+      return { id: d.id, score }
+    })
+    // Sorting keeps the order of equal scores, so newer posts stay first.
+    .sort((a, b) => b.score - a.score)
+
+  const totalPages = Math.ceil(ranked.length / limit)
+  const current = Math.min(Math.max(1, page), Math.max(1, totalPages))
+  const ids = ranked.slice((current - 1) * limit, current * limit).map((r) => r.id)
+  if (!ids.length) return { docs: [], totalPages: 0, totalDocs: 0, page: 1 }
+  const { docs } = await payload.find({ collection: 'posts', where: { id: { in: ids } }, limit: ids.length, depth: 1 })
+  const byId = new Map(docs.map((d) => [d.id, d]))
+  return { docs: ids.flatMap((id) => byId.get(id) ?? []), totalPages, totalDocs: ranked.length, page: current }
+}
+
+const idOf = (value: unknown) => (typeof value === 'object' && value ? (value as { id: number | string }).id : (value as number | string))
+
+/**
+ * Posts to show under a post: the ones an editor picked, then posts that share a category or a tag
+ * (most in common first, newest first). Empty when nothing is related.
+ */
+export async function getRelatedPosts(
+  post: { id: number | string; relatedPosts?: unknown; categories?: unknown; tags?: unknown },
+  max = 3,
+) {
   const chosen = ((post.relatedPosts as unknown[]) ?? []).filter(
-    (p): p is { id: number | string; _status?: string } => typeof p === 'object' && p !== null && (p as { _status?: string })._status === 'published',
+    (p): p is { id: number | string; _status?: string } =>
+      typeof p === 'object' && p !== null && (p as { _status?: string })._status === 'published' && (p as { id: unknown }).id !== post.id,
   )
   if (chosen.length >= max) return chosen.slice(0, max)
-  const categoryIds = ((post.categories as unknown[]) ?? []).map((c) => (typeof c === 'object' && c ? (c as { id: number | string }).id : c)).filter(Boolean)
+
+  const categoryIds = ((post.categories as unknown[]) ?? []).map(idOf).filter(Boolean)
+  const tagSlugs = tagsOf(post.tags).map((t) => t.slug)
+  const shared: Where[] = [
+    ...(categoryIds.length ? [{ categories: { in: categoryIds } }] : []),
+    ...(tagSlugs.length ? [{ 'tags.slug': { in: tagSlugs } }] : []),
+  ]
+  if (!shared.length) return chosen
+
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
     collection: 'posts',
     where: {
       and: [
         { _status: { equals: 'published' } },
-        { id: { not_equals: post.id } },
-        ...(categoryIds.length ? [{ categories: { in: categoryIds } }] : []),
+        { id: { not_in: [post.id, ...chosen.map((p) => p.id)] } },
+        { or: shared },
       ],
     },
     sort: '-publishedAt',
-    limit: max,
+    limit: 50,
     depth: 1,
   })
-  const seen = new Set(chosen.map((p) => String(p.id)))
-  return [...chosen, ...docs.filter((d) => !seen.has(String(d.id)))].slice(0, max)
+  const inCommon = (d: Record<string, unknown>) =>
+    2 * ((d.categories as unknown[]) ?? []).filter((c) => categoryIds.includes(idOf(c))).length +
+    tagsOf(d.tags).filter((t) => tagSlugs.includes(t.slug)).length
+  const ranked = docs.map((doc) => ({ doc, n: inCommon(doc) })).sort((a, b) => b.n - a.n)
+  return [...chosen, ...ranked.map((r) => r.doc)].slice(0, max)
 }
 
 export type SiteSettings = {
@@ -136,19 +234,16 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   }
 }
 
+export const wordCount = (content: unknown): number => richTextToPlain(content).split(/\s+/).filter(Boolean).length
+
 /** Minutes to read, from the words in the rich text body. */
-export function readingMinutes(content: unknown): number {
-  let words = 0
-  const walk = (node: unknown) => {
-    if (!node || typeof node !== 'object') return
-    const n = node as { text?: string; children?: unknown[]; root?: unknown }
-    if (typeof n.text === 'string') words += n.text.trim().split(/\s+/).filter(Boolean).length
-    if (Array.isArray(n.children)) n.children.forEach(walk)
-    if (n.root) walk(n.root)
-  }
-  walk(content)
-  return Math.max(1, Math.round(words / 200))
-}
+export const readingMinutes = (content: unknown): number => Math.max(1, Math.round(wordCount(content) / 200))
+
+const REFERENCE_PREFIX: Record<string, string> = { posts: '/blog', categories: '/blog/category', pages: '' }
+
+/** The public address of a CMS document, for example in a link or a redirect that points at it. */
+export const docPath = (collection: string | undefined, slug: string): string =>
+  collection === 'pages' && slug === 'home' ? '/' : `${REFERENCE_PREFIX[collection ?? ''] ?? ''}/${slug}`
 
 export async function findRedirect(path: string) {
   const payload = await getPayloadClient()
@@ -164,8 +259,7 @@ export async function findRedirect(path: string) {
   if (!doc?.to) return null
   let target = doc.to.url
   if (doc.to.type === 'reference' && doc.to.reference?.value?.slug) {
-    const slug = doc.to.reference.value.slug
-    target = doc.to.reference.relationTo === 'posts' ? `/blog/${slug}` : `/${slug}`
+    target = docPath(doc.to.reference.relationTo, doc.to.reference.value.slug)
   }
   // A redirect that points at the page being requested would loop forever.
   if (!target || target === `/${path}` || target === path) return null

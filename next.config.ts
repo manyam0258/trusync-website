@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
       { pathname: "/assets/**", search: "" },
       { pathname: "/logo.png", search: "" },
     ],
+    // Cover pictures of YouTube videos. They are fetched by this server, so visitors do not contact YouTube
+    // until they press play.
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**", search: "" }],
   },
 };
 

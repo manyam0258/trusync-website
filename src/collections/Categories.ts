@@ -2,6 +2,7 @@ import type { CollectionConfig } from 'payload'
 
 import { isLoggedIn, publishersOnly } from '../access'
 import { slugField } from '../fields/slug'
+import { redirectOnSlugChange, rememberLiveSlug } from '../hooks/slugRedirect'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -11,6 +12,10 @@ export const Categories: CollectionConfig = {
     create: isLoggedIn,
     update: publishersOnly,
     delete: publishersOnly,
+  },
+  hooks: {
+    beforeChange: [rememberLiveSlug('categories')],
+    afterChange: [redirectOnSlugChange('categories', '/blog/category')],
   },
   fields: [
     { name: 'title', type: 'text', required: true },

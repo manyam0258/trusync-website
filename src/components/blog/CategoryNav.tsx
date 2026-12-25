@@ -2,6 +2,7 @@ import Link from 'next/link'
 
 type Cat = { id: number | string; title?: string | null; slug?: string | null }
 
+/** activeSlug: the open category. Leave it out on the full list; pass "" when no entry is the current one. */
 export function CategoryNav({ categories, activeSlug }: { categories: Cat[]; activeSlug?: string }) {
   if (!categories.length) return null
   const chip = (active: boolean) =>
@@ -10,7 +11,7 @@ export function CategoryNav({ categories, activeSlug }: { categories: Cat[]; act
     }`
   return (
     <nav aria-label="Blog categories" className="mb-10 flex flex-wrap gap-3">
-      <Link href="/blog" className={chip(!activeSlug)}>All posts</Link>
+      <Link href="/blog" className={chip(activeSlug === undefined)}>All posts</Link>
       {categories.map((c) => (
         <Link key={c.id} href={`/blog/category/${c.slug}`} className={chip(c.slug === activeSlug)}>
           {c.title}

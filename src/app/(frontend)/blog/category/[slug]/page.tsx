@@ -4,9 +4,10 @@ import { notFound } from 'next/navigation'
 import { CategoryNav } from '@/components/blog/CategoryNav'
 import { Pagination } from '@/components/blog/Pagination'
 import { PostCard } from '@/components/blog/PostCard'
+import { SearchForm } from '@/components/blog/SearchForm'
 import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
-import { absoluteUrl, getCategories, getCategoryBySlug, getPosts } from '@/lib/cms'
+import { absoluteUrl, findRedirect, followRedirect, getCategories, getCategoryBySlug, getPosts } from '@/lib/cms'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,7 +32,12 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const { slug } = await params
   const page = pageNumber((await searchParams).page)
   const category = await getCategoryBySlug(slug)
-  if (!category) notFound()
+  if (!category) {
+    // A renamed category keeps working at its old address.
+    const moved = await findRedirect(`blog/category/${slug}`)
+    if (moved) followRedirect(moved)
+    notFound()
+  }
   const [{ docs: posts, totalPages }, categories] = await Promise.all([
     getPosts({ page, categoryId: category.id }),
     getCategories(),
@@ -44,6 +50,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           <h1 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">{category.title}</h1>
           {category.description && <p className="text-lg text-slate-600">{category.description}</p>}
         </header>
+        <SearchForm />
         <CategoryNav categories={categories} activeSlug={slug} />
         {posts.length === 0 ? (
           <p className="text-slate-600">No posts in this category yet.</p>

@@ -4,8 +4,11 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { PostCard, formatDate } from '@/components/blog/PostCard'
+import { ShareButtons } from '@/components/blog/ShareButtons'
+import { TagList } from '@/components/blog/TagList'
 import { DraftBanner } from '@/components/cms/DraftBanner'
 import { RichTextContent } from '@/components/cms/RichTextContent'
+import { videoJsonLd } from '@/components/cms/VideoPlayer'
 import JsonLd from '@/components/JsonLd'
 import { Button } from '@/components/ui/Button'
 import { Container } from '@/components/ui/Container'
@@ -21,25 +24,33 @@ import {
   readingMinutes,
   SITE_NAME,
   SITE_URL,
+  wordCount,
 } from '@/lib/cms'
+import { videosOf } from '@/lib/rich-text'
 import { safeHref } from '@/lib/safe-url'
+import { keywordsOf, tagsOf } from '@/lib/tags'
 
 type Seo = { title?: string | null; description?: string | null; image?: unknown }
+
+/** Link preview picture, always 1200 by 630. The number changes with every edit, so networks fetch the new one. */
+const shareImageUrl = (post: Record<string, unknown>) =>
+  absoluteUrl(`/blog/${post.slug}/share-image?v=${new Date(String(post.updatedAt)).getTime()}`)
 
 export async function postMetadata(slug: string, preview: boolean): Promise<Metadata> {
   const { doc: post } = await getPost(slug, preview)
   if (!post) return {}
-  const settings = await getSiteSettings()
   const meta = (post.meta ?? {}) as Seo
   const title = meta.title || `${post.title} | ${SITE_NAME}`
   const description = meta.description || post.excerpt
-  const image = [meta.image, post.heroImage, settings.defaultShareImage].find((m) => isMedia(m) && m.url) as
-    | { url: string; alt?: string }
-    | undefined
+  const tags = tagsOf(post.tags).map((t) => t.tag)
+  const keywords = [...new Set([...keywordsOf(post), ...tags])]
+  const section = (post.categories ?? []).find((c: unknown) => typeof c === 'object' && c !== null) as { title?: string } | undefined
+  const image = { url: shareImageUrl(post), width: 1200, height: 630, alt: String(post.title ?? '') }
   const url = absoluteUrl(`/blog/${post.slug}`)
   return {
     title,
     description,
+    keywords: keywords.length ? keywords : undefined,
     alternates: { canonical: url },
     robots: preview ? { index: false, follow: false } : undefined,
     openGraph: {
@@ -50,9 +61,11 @@ export async function postMetadata(slug: string, preview: boolean): Promise<Meta
       url,
       publishedTime: post.publishedAt ?? undefined,
       modifiedTime: post.updatedAt ?? undefined,
-      images: image ? [{ url: absoluteUrl(image.url), alt: image.alt || post.title }] : undefined,
+      section: section?.title,
+      tags: tags.length ? tags : undefined,
+      images: [image],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
 
@@ -74,6 +87,14 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
   const faq = (post.faq ?? []) as { id?: string; question: string; answer: string }[]
   const url = absoluteUrl(`/blog/${post.slug}`)
   const minutes = readingMinutes(post.content)
+  const tags = tagsOf(post.tags)
+  const keywords = keywordsOf(post)
+  // What the post is about, for structured data: keywords first, then tags.
+  const topics = [...new Set([...keywords, ...tags.map((t) => t.tag)])]
+  const shareImage = shareImageUrl(post)
+  const videos = videosOf(post.content)
+    .map((v) => videoJsonLd(v, { description: post.excerpt, date: post.publishedAt, image: shareImage }))
+    .filter((v) => v !== null)
   const cta = settings.blogCta
   const updatedDay = post.updatedAt ? new Date(post.updatedAt).toDateString() : ''
   const publishedDay = post.publishedAt ? new Date(post.publishedAt).toDateString() : ''
@@ -108,6 +129,9 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
             {updatedDay && publishedDay && updatedDay !== publishedDay ? ` · Updated ${formatDate(post.updatedAt)}` : ''}
             {` · ${minutes} min read`}
           </p>
+          <div className="mt-6">
+            <ShareButtons url={url} title={post.title} label="Share" />
+          </div>
         </Container>
       </Section>
 
@@ -142,6 +166,23 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
             </section>
           )}
 
+          {(tags.length > 0 || keywords.length > 0) && (
+            <section aria-labelledby="post-topics" className="mt-16 border-t border-slate-200 pt-8">
+              <h2 id="post-topics" className="mb-4 text-lg font-semibold text-slate-900">Topics in this post</h2>
+              <TagList tags={tags} />
+              {keywords.length > 0 && (
+                <p className="mt-4 text-sm leading-6 text-slate-600">
+                  <span className="font-medium text-slate-700">Keywords: </span>
+                  {keywords.join(', ')}
+                </p>
+              )}
+            </section>
+          )}
+
+          <div className="mt-8">
+            <ShareButtons url={url} title={post.title} />
+          </div>
+
           {cta?.heading && (
             <aside className="mt-16 rounded-2xl bg-slate-900 p-8 text-white">
               <h2 className="mb-3 text-2xl font-bold">{cta.heading}</h2>
@@ -164,7 +205,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
       {related.length > 0 && (
         <Section className="bg-slate-50">
           <Container>
-            <h2 className="mb-8 text-3xl font-bold text-slate-900">Keep reading</h2>
+            <h2 className="mb-8 text-3xl font-bold text-slate-900">Related posts</h2>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
               {related.map((p) => (
                 <PostCard key={p.id} post={p as never} />
@@ -186,9 +227,13 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
                 datePublished: post.publishedAt ?? post.createdAt,
                 dateModified: post.updatedAt,
                 mainEntityOfPage: url,
-                image: hero?.url ? [absoluteUrl(hero.url)] : undefined,
+                image: hero?.url ? [absoluteUrl(hero.url), shareImage] : [shareImage],
                 articleSection: categories.map((c) => c.title),
-                keywords: ((post.tags ?? []) as { tag: string }[]).map((t) => t.tag).join(', ') || undefined,
+                keywords: topics.length ? topics : undefined,
+                about: topics.length ? topics.slice(0, 5).map((name) => ({ '@type': 'Thing', name })) : undefined,
+                wordCount: wordCount(post.content),
+                inLanguage: 'en-IN',
+                video: videos.length ? videos : undefined,
                 author: author?.name
                   ? { '@type': 'Person', name: author.name }
                   : { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },

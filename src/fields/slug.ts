@@ -30,8 +30,8 @@ export const slugField = (opts: { allowSlashes?: boolean; source?: string; fallb
     admin: {
       position: 'sidebar',
       description: opts.allowSlashes
-        ? 'URL path without a leading slash, for example services/consulting. Leave empty to generate it from the title.'
-        : 'Part of the URL. Leave empty to generate it from the title.',
+        ? 'URL path without a leading slash, for example services/consulting. Leave empty to generate it from the title. If you change it later, the old address redirects to the new one.'
+        : 'Part of the URL. Leave empty to generate it from the title. If you change it later, the old address redirects to the new one.',
     },
     hooks: {
       beforeValidate: [

@@ -1,5 +1,5 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
+import { BlocksFeature, FixedToolbarFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { redirectsPlugin } from '@payloadcms/plugin-redirects'
 import { seoPlugin } from '@payloadcms/plugin-seo'
@@ -9,13 +9,16 @@ import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
 import { publishersOnly } from './access'
+import { articleBlocks } from './blocks/article'
 import { Categories } from './collections/Categories'
 import { Enquiries } from './collections/Enquiries'
 import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Posts } from './collections/Posts'
 import { Users } from './collections/Users'
+import { Videos } from './collections/Videos'
 import { SiteSettings } from './globals/SiteSettings'
+import { safeRevalidate } from './hooks/revalidate'
 import { isSafeRedirectTarget } from './lib/safe-url'
 import { allowedOrigins, serverUrl } from './lib/server-url'
 import { pageDescription, pageImage, toDescription } from './lib/seo-generate'
@@ -26,6 +29,8 @@ const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const SITE_NAME = 'TruSync'
+
+const redirectPath = (from: unknown) => `/${String(from ?? '').trim().replace(/^\/+/, '')}`
 
 // Browsers may only send logged-in (cookie) requests from these addresses.
 // The public address comes from NEXT_PUBLIC_SERVER_URL (and Coolify's COOLIFY_URL); add any extra address,
@@ -43,9 +48,15 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Pages, Posts, Categories, Media, Users, Enquiries],
+  collections: [Pages, Posts, Categories, Media, Videos, Users, Enquiries],
   globals: [SiteSettings],
-  editor: lexicalEditor(),
+  // Every rich text field: the standard features, a toolbar that is always visible, and the blocks an editor
+  // can insert (video, buttons, call to action, callout, accordion).
+  editor: lexicalEditor({
+    features: ({ defaultFeatures }) => [...defaultFeatures, FixedToolbarFeature(), BlocksFeature({ blocks: articleBlocks })],
+  }),
+  // Applies to images and videos. Without a limit one huge upload could fill the server's memory.
+  upload: { limits: { fileSize: 100 * 1024 * 1024 }, abortOnLimit: true, responseOnLimit: 'The file is larger than 100 MB.' },
   csrf: ALLOWED_ORIGINS,
   cors: ALLOWED_ORIGINS,
   // The website and admin do not use GraphQL, so it is switched off to reduce what is exposed.
@@ -74,6 +85,11 @@ export default buildConfig({
       collections: ['pages', 'posts'],
       uploadsCollection: 'media',
       tabbedUI: true,
+      fields: ({ defaultFields }) => [
+        ...defaultFields,
+        // How the link looks when shared on LinkedIn, WhatsApp, Facebook or X.
+        { name: 'sharePreview', type: 'ui', admin: { components: { Field: '/components/admin/SharePreview#SharePreview' } } },
+      ],
       generateTitle: ({ doc }) => (doc?.title ? `${doc.title} | ${SITE_NAME}` : SITE_NAME),
       // Posts use their summary. Pages have no summary, so use the first text in their sections.
       generateDescription: ({ doc, collectionSlug }) =>
@@ -87,7 +103,7 @@ export default buildConfig({
       },
     }),
     redirectsPlugin({
-      collections: ['pages', 'posts'],
+      collections: ['pages', 'posts', 'categories'],
       redirectTypes: ['301', '302'],
       overrides: {
         admin: { group: 'Settings' },
@@ -106,6 +122,9 @@ export default buildConfig({
               return data
             },
           ],
+          // The old address may be cached as "not found" (or as the old page), so refresh it at once.
+          afterChange: [({ doc }) => { safeRevalidate([redirectPath(doc.from)]); return doc }],
+          afterDelete: [({ doc }) => { safeRevalidate([redirectPath(doc?.from)]); return doc }],
         },
       },
     }),
@@ -118,6 +137,7 @@ export default buildConfig({
         pages: { enabled: { find: true }, description: 'Website pages made of sections. To write or edit, use createPageDraft and updatePageDraft.' },
         categories: { enabled: { find: true, create: true }, description: 'Blog categories.' },
         media: { enabled: { find: true }, description: 'Uploaded images.' },
+        videos: { enabled: { find: true }, description: 'Uploaded videos.' },
       },
       globals: {
         'site-settings': { enabled: { find: true }, description: 'Site name, contact details and the blog call to action.' },

@@ -2,6 +2,7 @@ import type { Block, Field } from 'payload'
 
 import { CODE_PAGES } from '../lib/code-pages'
 import { dpdpBlocks } from './dpdp'
+import { videoFields } from '../fields/video'
 import { URL_HELP, validateOptionalUrl } from '../lib/safe-url'
 
 const linkFields = (name: string, label: string): Field => ({
@@ -257,6 +258,17 @@ export const ContactBlock: Block = {
   ],
 }
 
+export const VideoBlock: Block = {
+  slug: 'videoSection',
+  labels: { singular: 'Video', plural: 'Videos' },
+  fields: [
+    { name: 'heading', type: 'text' },
+    { name: 'intro', type: 'textarea' },
+    ...videoFields,
+    themeField,
+  ],
+}
+
 export const CodePageBlock: Block = {
   slug: 'codePage',
   labels: { singular: 'Built-in page design', plural: 'Built-in page designs' },
@@ -313,6 +325,7 @@ const rawBlocks: Block[] = [
   FaqBlock,
   CtaBlock,
   ContactBlock,
+  VideoBlock,
   // Sentinel DPDP product sections (src/blocks/dpdp.ts)
   ...dpdpBlocks,
 ]

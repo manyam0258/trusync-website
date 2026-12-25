@@ -1,7 +1,7 @@
 import { revalidatePath } from 'next/cache'
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook } from 'payload'
 
-const safeRevalidate = (paths: string[]) => {
+export const safeRevalidate = (paths: string[]) => {
   for (const p of paths) {
     try {
       revalidatePath(p)

@@ -9,7 +9,7 @@ import { Container } from '@/components/ui/Container'
 import { Section } from '@/components/ui/Section'
 import { Contact } from '@/components/sections/Contact'
 import JsonLd from '@/components/JsonLd'
-import { isMedia, type MediaDoc } from '@/lib/cms'
+import { absoluteUrl, isMedia, type MediaDoc } from '@/lib/cms'
 import { safeHref } from '@/lib/safe-url'
 
 import { CodePageProvider } from '@/components/code-pages/runtime'
@@ -17,6 +17,7 @@ import { CODE_PAGE_COMPONENTS } from '@/components/code-pages/registry'
 
 import { GRADIENTS, iconFor } from './icons'
 import { RichTextContent } from './RichTextContent'
+import { videoJsonLd, VideoPlayer, type VideoValue } from './VideoPlayer'
 
 type LinkValue = { label?: string | null; url?: string | null }
 type Block = { id?: string | null; blockType: string } & Record<string, unknown>
@@ -196,6 +197,22 @@ function renderBlock(block: Block, index: number) {
           <Container className="max-w-3xl">
             {b.heading && <h2 className="mb-6 text-3xl font-bold text-slate-900 md:text-4xl">{b.heading}</h2>}
             <RichTextContent data={b.content} />
+          </Container>
+        </Section>
+      )
+    }
+    case 'videoSection': {
+      const b = block as Block & VideoValue & { heading?: string; intro?: string; theme?: string }
+      const theme = themeOf(b.theme, 'light')
+      const data = videoJsonLd(b, { description: b.intro, image: absoluteUrl('/logo.png') })
+      return (
+        <Section key={key} id={anchor} className={`${theme.bg} ${top}`}>
+          <Container className="max-w-4xl">
+            {b.heading && <h2 className={`mb-4 text-3xl font-bold md:text-4xl ${theme.head}`}>{b.heading}</h2>}
+            {b.intro && <p className={`mb-8 text-lg ${theme.body}`}>{b.intro}</p>}
+            <VideoPlayer value={b} />
+            {/* Search engines require the upload date, which is only known for uploaded files. */}
+            {data?.uploadDate && <JsonLd data={{ '@context': 'https://schema.org', ...data }} />}
           </Container>
         </Section>
       )

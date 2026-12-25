@@ -206,6 +206,18 @@ Done on 2026-11-07, on this branch.
 3. **Indexing of the generated test domain:** decide whether to add an `ALLOW_INDEXING=false` switch (robots disallow plus noindex).
 4. Then continue with the "Before go-live" list: rotate admin password and MCP key, backups, domain cutover.
 
+### Blog features: tags, keywords, video, sharing, search, redirects (2026-12-25)
+- **Tags** show on posts and post cards. Each tag has a page, `/blog/tag/[slug]`. Tag pages with fewer than 2 posts are `noindex` and stay out of the sitemap (`MIN_POSTS_TO_INDEX` in `src/lib/tags.ts`). Tags are also in the metadata (`article:tag`), JSON-LD, RSS and `llms.txt`.
+- **Keywords tab** on posts: one focus keyword and up to 10 supporting phrases. Shown under "Topics in this post" and in the JSON-LD (`keywords`, `about`). The tab shows where the focus keyword is used; it is advice and never blocks publishing. Google ignores the keywords meta tag, so the benefit comes from using the phrases in the title, summary and headings.
+- **Blocks inside rich text** (`src/blocks/article.ts`, type `/` in the editor): Video, Buttons, Call to action, Callout, Accordion. They are stored in the rich text JSON, so they need no migration. Pages also have a Video section, which does.
+- **Video:** a YouTube, Vimeo, Loom or direct .mp4/.webm link, or an upload to the new Videos library (.mp4/.webm, 100 MB limit, stored in `media/videos` on the same volume as the images). Links load the player only after a click, so nothing is sent to the video site before that. Uploads are served by this server; use YouTube or Vimeo for long videos.
+- **Sharing:** buttons on every post, and `/blog/[slug]/share-image`, a 1200x630 picture made from the SEO image, else the hero image, else the default share image, else a card with the title. The SEO tab shows a preview.
+- **Search:** `/blog?q=`, published posts only, `noindex`. It reads the hidden `searchText` field, rebuilt on every save. The migration fills it for older posts.
+- **Redirects:** changing a live slug on a post, page or category adds a 301 when the change is published, not when a draft is autosaved. Hooks must use `req.context`, not the `context` argument: Payload replaces the object during nested calls and the value is lost.
+- **Related posts** share a category or tag. The section is hidden when nothing is related.
+- **Media library:** picture grid and a large preview, done with CSS in `src/app/(payload)/custom.scss`. It depends on Payload's class names, so check it after a Payload upgrade.
+- **Migration:** `20261225_080547_blog_features`, applied on start. Tested on a copy of the local data and on an empty database.
+
 ### Admin logout, editable logo and favicon, analytics with consent (2026-11-07)
 - **Log out:** a button in the admin's top bar, next to the account icon (`src/components/admin/LogoutButton.tsx`, set in `admin.components.actions`). Tested: it signs out and the admin asks for login again.
 - **Logo and favicon in the admin:** Site settings now has **Logo** (navigation bar), **Footer logo** (falls back to the navigation logo) and **Favicon** (browser tab). Empty fields keep the shipped files. Tested: a chosen logo appears in the header, the favicon is the only icon served, and clearing the fields restores the defaults. The old `src/app/favicon.ico` was removed because it competed with the chosen icon. These fields need migration `20261107_090000_site_branding`, which production applies on start; tested on a fresh database.
@@ -234,7 +246,7 @@ Done on 2026-11-07, on this branch.
 - `middleware.ts` is deprecated in Next.js 16 and renamed `proxy.ts` (see `node_modules/next/dist/docs`).
 - `robots.ts` only registers at the app root (`src/app/robots.ts`), not inside the `(frontend)` route group.
 - DB-backed pages use `export const dynamic = 'force-dynamic'` so the build does not need a database. Revisit with ISR once Coolify provides `DATABASE_URL` at build time.
-- Reserved CMS paths: `admin`, `api`, `blog`, `_next`.
+- Reserved CMS paths: `admin`, `api`, `blog`, `_next`. Reserved post slugs: `category`, `tag`, `rss`.
 
 ---
 
