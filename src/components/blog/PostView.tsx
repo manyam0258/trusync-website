@@ -105,7 +105,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
       {preview && <DraftBanner status={post._status} />}
 
       <Section className="bg-white pt-32 pb-8 md:pt-36 md:pb-8">
-        <Container className="max-w-3xl">
+        <Container className="max-w-[808px]">
           <nav aria-label="Breadcrumb" className="mb-6 text-sm text-slate-500">
             <Link href="/" className="hover:text-primary">Home</Link>
             <span className="mx-2">/</span>
@@ -136,7 +136,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
       </Section>
 
       {hero?.url && (
-        <Container className="max-w-4xl">
+        <Container className="max-w-[936px]">
           <Image
             src={hero.url}
             alt={hero.alt || ''}
@@ -149,7 +149,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
       )}
 
       <Section className="bg-white pt-10 md:pt-10">
-        <Container className="max-w-3xl">
+        <Container className="max-w-[808px]">
           <RichTextContent data={post.content} />
 
           {faq.length > 0 && (
