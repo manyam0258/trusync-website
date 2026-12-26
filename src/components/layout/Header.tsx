@@ -7,6 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Container } from "@/components/ui/Container";
+import { ContactLink } from "@/components/layout/ContactLink";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -154,7 +155,7 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                             )
                         ))}
                         <Button size="sm" asChild>
-                            <Link href="#contact">Get in Touch</Link>
+                            <ContactLink>Get in Touch</ContactLink>
                         </Button>
                     </div>
 
@@ -247,9 +248,9 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                 )
                             ))}
                             <Button className="w-full" asChild>
-                                <Link href="#contact" onClick={() => setIsOpen(false)}>
+                                <ContactLink onClick={() => setIsOpen(false)}>
                                     Get in Touch
-                                </Link>
+                                </ContactLink>
                             </Button>
                         </Container>
                     </motion.div>

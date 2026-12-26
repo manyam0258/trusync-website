@@ -192,10 +192,11 @@ function renderBlock(block: Block, index: number) {
     }
     case 'richText': {
       const b = block as Block & { heading?: string; content?: unknown }
+      const H = index === 0 ? 'h1' : 'h2'
       return (
         <Section key={key} id={anchor} className={`bg-white ${top}`}>
           <Container className="max-w-3xl">
-            {b.heading && <h2 className="mb-6 text-3xl font-bold text-slate-900 md:text-4xl">{b.heading}</h2>}
+            {b.heading && <H className="mb-6 text-3xl font-bold text-slate-900 md:text-4xl">{b.heading}</H>}
             <RichTextContent data={b.content} />
           </Container>
         </Section>

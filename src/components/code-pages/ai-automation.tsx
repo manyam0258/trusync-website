@@ -32,11 +32,11 @@ export default function AIAutomationPage() {
             />
             
             {/* Main Content Section */}
-            <CmsSection id="s1"><section className="py-20 bg-slate-50">
+            <CmsSection id="s1"><section id="services" className="py-20 bg-slate-50">
                 <div className="container mx-auto px-4">
                     {/* Hero Introduction */}
                     <div className="mb-16 text-center">
-                        <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-slate-900">{__t("s1.1", "Generative AI & LLM Solutions")}</h1>
+                        <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-slate-900">{__t("s1.1", "Generative AI & LLM Solutions")}</h2>
                         <p className="text-xl lg:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed">{__t("s1.2", "Turn AI Possibilities into Real Business Results")}</p>
                         <p className="text-slate-600 leading-relaxed mb-6">{__t("s1.3", "Generative AI is transforming the way businesses work—from automating repetitive tasks and processing documents to creating intelligent assistants and accelerating decision-making. We help organizations move beyond AI experimentation and implement practical, secure and scalable Generative AI and Large Language Model (LLM) solutions that deliver measurable business value.")}</p>
                         <p className="text-slate-600 leading-relaxed mb-8">{__t("s1.4", "Whether you are exploring your first AI use case or looking to scale an existing AI initiative, we work with you from strategy and use-case identification to development, integration and deployment.")}</p>
@@ -217,9 +217,9 @@ export default function AIAutomationPage() {
                         <h2 className="text-3xl font-bold mb-6 text-slate-900">{__t("s1.34", "Ready to Transform Your Business with AI?")}</h2>
                         <p className="text-slate-600 max-w-2xl mx-auto mb-8">{__t("s1.35", "Whether you're starting your AI journey or looking to scale existing initiatives, our team of AI specialists can help you achieve measurable business results through practical, secure and scalable AI solutions.")}</p>
                         <div className="flex flex-col sm:flex-row justify-center gap-6">
-                            <a href={__u("s1.36", "#contact")} className="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors group">{__t("s1.37", "Get Started with AI Consulting")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <a href={__u("s1.36", "/#contact")} className="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors group">{__t("s1.37", "Get Started with AI Consulting")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </a>
-                            <a href={__u("s1.38", "/services/ai-development")} className="inline-flex items-center justify-center px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-colors group">{__t("s1.39", "View Our AI Development Services")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <a href={__u("s1.38", "/services/development")} className="inline-flex items-center justify-center px-8 py-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold rounded-lg transition-colors group">{__t("s1.39", "View Our AI Development Services")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </a>
                         </div>
                     </div>

@@ -29,6 +29,16 @@ export async function homeMetadata(preview: boolean): Promise<Metadata> {
   };
 }
 
+type HomeBlock = { blockType: string; anchor?: string | null };
+
+// The menu links to /#about. If no section carries that anchor (it can be removed in the admin),
+// the first image-and-text section, which is the "About Us" one, takes it.
+function withAboutAnchor(layout: HomeBlock[]): HomeBlock[] {
+  if (layout.some((b) => b.anchor === "about")) return layout;
+  const at = layout.findIndex((b) => b.blockType === "imageText" && !b.anchor);
+  return layout.map((b, i) => (i === at ? { ...b, anchor: "about" } : b));
+}
+
 export async function HomeView({ preview }: { preview: boolean }) {
   // If the database cannot be reached the original code version is shown instead of an error.
   const { doc } = await getPage("home", preview).catch(() => ({ doc: null }));
@@ -58,7 +68,7 @@ export async function HomeView({ preview }: { preview: boolean }) {
           "longitude": "78.5367"
         },
         "sameAs": [
-          "https://www.linkedin.com/company/trusync-technologies"
+          "https://www.linkedin.com/company/trusync-technologies-llp/"
         ]
       },
       {
@@ -79,7 +89,7 @@ export async function HomeView({ preview }: { preview: boolean }) {
       {doc ? (
         <>
           {preview && <DraftBanner status={doc._status} />}
-          <RenderBlocks blocks={doc.layout as never} />
+          <RenderBlocks blocks={withAboutAnchor(doc.layout as unknown as HomeBlock[]) as never} />
         </>
       ) : (
         <>

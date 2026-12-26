@@ -41,19 +41,19 @@ export function ERPFlowSection() {
                         <FlowCard
                             icon={<Package className="w-10 h-10 text-slate-700" />}
                             title={__t("erpflo-s1.3", "Procurement")}
-                            description={__t("erpflo-s1.4", "Auto-Replenishment triggers Material Requests.\\nTraceability via Serial/Batch #.")}
+                            description={__t("erpflo-s1.4", "Auto-Replenishment triggers Material Requests.\nTraceability via Serial/Batch #.")}
                             delay={0.1}
                         />
                         <FlowCard
                             icon={<Settings className="w-10 h-10 text-slate-700" />}
                             title={__t("erpflo-s1.5", "Manufacturing")}
-                            description={__t("erpflo-s1.6", "Multi-level BOMs & Production Planning.\\nCapacity tracking per workstation.")}
+                            description={__t("erpflo-s1.6", "Multi-level BOMs & Production Planning.\nCapacity tracking per workstation.")}
                             delay={0.2}
                         />
                         <FlowCard
                             icon={<Truck className="w-10 h-10 text-slate-700" />}
                             title={__t("erpflo-s1.7", "Distribution")}
-                            description={__t("erpflo-s1.8", "Pick-list strategies.\\nSubcontracting management.")}
+                            description={__t("erpflo-s1.8", "Pick-list strategies.\nSubcontracting management.")}
                             delay={0.3}
                         />
                     </div>
@@ -98,7 +98,8 @@ function FlowCard({ icon, title, description, delay }: any) {
                 {icon}
             </div>
             <h3 className="text-xl font-bold mb-3 text-slate-900">{title}</h3>
-            <p className="text-sm text-slate-600 whitespace-pre-line leading-relaxed">{description}</p>
+            {/* The saved text spells line breaks as "\n". */}
+            <p className="text-sm text-slate-600 whitespace-pre-line leading-relaxed">{description.replace(/\\n/g, "\n")}</p>
         </motion.div>
     );
 }

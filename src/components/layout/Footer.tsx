@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
+import { ContactLink } from "@/components/layout/ContactLink";
 import { CookieSettingsButton } from "@/components/analytics/Consent";
 import type { BrandImage } from "@/lib/brand";
-import { Facebook, Twitter, Linkedin, Instagram, Mail, Phone, MapPin } from "lucide-react";
+import { Linkedin, Mail, Phone, MapPin } from "lucide-react";
 
 export function Footer({ logo }: { logo?: BrandImage | null }) {
     return (
@@ -28,19 +29,18 @@ export function Footer({ logo }: { logo?: BrandImage | null }) {
                     <div>
                         <h3 className="font-semibold text-white mb-4">Services</h3>
                         <ul className="space-y-2 text-sm text-slate-400">
-                            <li><Link href="#services" className="hover:text-primary transition-colors">ERPNext Modules</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Product Engineering</Link></li>
-                            <li><Link href="#" className="hover:text-primary transition-colors">Hire Team</Link></li>
-                            <li><Link href="#services" className="hover:text-primary transition-colors">Case Studies</Link></li>
+                            <li><Link href="/#services" className="hover:text-primary transition-colors">ERPNext Modules</Link></li>
+                            <li><Link href="/services/development" className="hover:text-primary transition-colors">Product Engineering</Link></li>
+                            <li><Link href="/#services" className="hover:text-primary transition-colors">Case Studies</Link></li>
                         </ul>
                     </div>
 
                     <div>
                         <h3 className="font-semibold text-white mb-4">Company</h3>
                         <ul className="space-y-2 text-sm text-slate-400">
-                            <li><Link href="#about" className="hover:text-primary transition-colors">About Us</Link></li>
-                            <li><Link href="#industries" className="hover:text-primary transition-colors">Industries</Link></li>
-                            <li><Link href="#contact" className="hover:text-primary transition-colors">Contact</Link></li>
+                            <li><Link href="/#about" className="hover:text-primary transition-colors">About Us</Link></li>
+                            <li><Link href="/#industries" className="hover:text-primary transition-colors">Industries</Link></li>
+                            <li><ContactLink className="hover:text-primary transition-colors">Contact</ContactLink></li>
                             <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
                             <li><CookieSettingsButton className="text-left hover:text-primary transition-colors" /></li>
                         </ul>
@@ -67,10 +67,7 @@ export function Footer({ logo }: { logo?: BrandImage | null }) {
                 <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
                     <p>© 2025 TRUSYNC TECHNOLOGIES LLP. All rights reserved.</p>
                     <div className="flex gap-4">
-                        <Link href="#" className="hover:text-white transition-colors"><Linkedin size={20} /></Link>
-                        <Link href="#" className="hover:text-white transition-colors"><Twitter size={20} /></Link>
-                        <Link href="#" className="hover:text-white transition-colors"><Facebook size={20} /></Link>
-                        <Link href="#" className="hover:text-white transition-colors"><Instagram size={20} /></Link>
+                        <a href="https://www.linkedin.com/company/trusync-technologies-llp/" aria-label="TruSync on LinkedIn" className="hover:text-white transition-colors"><Linkedin size={20} aria-hidden /></a>
                     </div>
                 </div>
             </Container>

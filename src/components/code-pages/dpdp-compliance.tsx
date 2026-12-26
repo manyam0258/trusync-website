@@ -28,7 +28,7 @@ export default function DPDPCompliancePage() {
                 ]}
                 techStack={['Privacy by Design', 'Encryption', 'Access Control']}
                 ctaText={__t("x.17", "Start Your DPDP Journey")}
-                ctaLink={__u("x.18", "#assessment")}
+                ctaLink={__u("x.18", "/#contact")}
             />
             
             {/* Main Content Section */}
@@ -375,11 +375,11 @@ export default function DPDPCompliancePage() {
                         <p className="text-slate-600 leading-relaxed mb-4">{__t("s1.159", "We can help you assess your current DPDP readiness, identify technology and process gaps, and develop a practical implementation roadmap.")}</p>
                         
                         <div className="flex flex-col sm:flex-row justify-center gap-6 mt-8">
-                            <a href={__u("s1.160", "#assessment")} className="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors group">{__t("s1.161", "Request a DPDP Assessment")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <a href={__u("s1.160", "/#contact")} className="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors group">{__t("s1.161", "Request a DPDP Assessment")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </a>
-                            <a href={__u("s1.162", "#contact")} className="inline-flex items-center justify-center px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-colors group">{__t("s1.163", "Talk to Our DPDPA Technology Consultants")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <a href={__u("s1.162", "/#contact")} className="inline-flex items-center justify-center px-8 py-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold rounded-lg transition-colors group">{__t("s1.163", "Talk to Our DPDPA Technology Consultants")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </a>
-                            <a href={__u("s1.164", "#contact")} className="inline-flex items-center justify-center px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg transition-colors group">{__t("s1.165", "Explore Sentinel-DPDP")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                            <a href={__u("s1.164", "/#contact")} className="inline-flex items-center justify-center px-8 py-3 border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 font-semibold rounded-lg transition-colors group">{__t("s1.165", "Explore Sentinel-DPDP")}<ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
                             </a>
                         </div>
                     </div>

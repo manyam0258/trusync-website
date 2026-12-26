@@ -173,7 +173,7 @@ export function Contact({ heading }: { heading?: string } = {}) {
                     </div>
                     <div>
                       <div className="font-semibold mb-1">Phone</div>
-                      <a href="tel:+918****3438" className="text-white/90 hover:text-white">+91 81434 83438</a>
+                      <a href="tel:+918143483438" className="text-white/90 hover:text-white">+91 81434 83438</a>
                     </div>
                   </div>
 

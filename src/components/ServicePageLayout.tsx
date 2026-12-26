@@ -33,7 +33,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
     features,
     techStack = ['Python', 'JavaScript', 'MariaDB'],
     ctaText = 'Book a Free Consultation',
-    ctaLink = '#contact',
+    ctaLink = '/#contact',
 }) => {
     return (
         <div className="min-h-screen bg-white text-slate-800 font-sans">
@@ -168,7 +168,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                         </div>
                     </div>
                     <div className="mt-12">
-                        <Link href="/services/hire-dedicated-developer" className="text-blue-400 hover:text-blue-300 underline underline-offset-4">
+                        <Link href="/services/development" className="text-blue-400 hover:text-blue-300 underline underline-offset-4">
                             View our technical expertise
                         </Link>
                     </div>
@@ -182,7 +182,7 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                         Don&apos;t let outdated software hold you back. Schedule a free discovery call with our ERP experts today.
                     </p>
                     <Link
-                        href="#contact"
+                        href="/#contact"
                         className="inline-flex items-center justify-center px-10 py-4 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-colors text-lg"
                     >
                         Book Free Consultation
