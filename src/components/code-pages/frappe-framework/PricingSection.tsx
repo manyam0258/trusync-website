@@ -56,7 +56,7 @@ export function PricingSection() {
                                             className="absolute bottom-0 left-[35px] w-1 h-10 bg-red-500 origin-bottom"
                                         ></motion.div>
                                     </div>
-                                    <span className="absolute bottom-2 text-[10px] text-white font-mono">{__t("pricin-s1.7", "CPU/RAM")}</span>
+                                    <span className="absolute bottom-2 text-xs text-white font-mono">{__t("pricin-s1.7", "CPU/RAM")}</span>
                                 </div>
                                 <div className="h-4 w-full flex gap-1">
                                     <div className="w-1/2 bg-blue-900 rounded-sm"></div>

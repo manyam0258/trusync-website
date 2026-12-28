@@ -7,7 +7,7 @@ import { CmsSection, useCms } from '@/components/code-pages/runtime';
 export function ArchitectureSection() {
     const { t: __t, u: __u, m: __m } = useCms();
     return (
-        <CmsSection id="archit-s1"><section className="py-20 bg-slate-50 overflow-hidden">
+        <CmsSection id="archit-s1"><section className="pt-10 pb-20 md:pt-14 bg-slate-50 overflow-hidden">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("archit-s1.1", "Built on the Frappe Framework:")}{" "}<span className="text-slate-600">{__t("archit-s1.2", "Low-code, high performance")}</span>

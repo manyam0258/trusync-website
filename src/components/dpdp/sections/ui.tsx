@@ -96,7 +96,7 @@ export function SectionHead({ eyebrow, heading, intro, dark, center, h1 }: { eye
     <div className={`mb-10 md:mb-12 ${center ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}`}>
       <Eyebrow dark={dark}>{eyebrow}</Eyebrow>
       {heading && (
-        <H className={`text-3xl font-bold leading-tight tracking-tight md:text-[2.5rem] ${dark ? 'text-white' : 'text-[var(--dp-ink)]'}`}>
+        <H className={`text-3xl font-bold leading-tight tracking-tight md:text-4xl ${dark ? 'text-white' : 'text-[var(--dp-ink)]'}`}>
           <Highlight text={heading} dark={dark} />
         </H>
       )}
@@ -119,7 +119,7 @@ const STATUS_STYLE: Record<string, string> = {
 }
 export function StatusPill({ status }: { status?: string | null }) {
   if (!status) return null
-  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ring-1 ${STATUS_STYLE[status] ?? STATUS_STYLE.info}`}>{status}</span>
+  return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide ring-1 ${STATUS_STYLE[status] ?? STATUS_STYLE.info}`}>{status}</span>
 }
 
 type LinkValue = { label?: string | null; url?: string | null } | null | undefined
@@ -148,8 +148,8 @@ export function MockWindow({ title, children, className = '' }: { title?: string
         <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
         <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
         <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
-        {title && <span className="ml-3 truncate rounded-md bg-white px-3 py-1 font-mono text-[11px] text-slate-500 ring-1 ring-[var(--dp-line)]">{title}</span>}
-        <span className="ml-auto flex items-center gap-1 text-[10px] font-semibold text-emerald-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />LIVE</span>
+        {title && <span className="truncate rounded-md bg-white px-4 py-2.5 font-mono text-xs text-slate-600 ring-1 ring-[var(--dp-line)]">{title}</span>}
+        <span className="ml-auto flex items-center gap-1 text-xs font-semibold text-emerald-600"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />LIVE</span>
       </div>
       {children}
     </div>

@@ -27,7 +27,7 @@ export default function SdfAssessmentPage() {
         </nav>
         <header className="mb-10 max-w-3xl">
           <span className="mb-4 inline-block rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">Resources · Self-check</span>
-          <h1 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">
+          <h1 className="mb-4 text-4xl font-bold tracking-tight leading-tight text-slate-900 md:text-5xl">
             Are you likely to be a <span className="bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">Significant Data Fiduciary</span>?
           </h1>
           <p className="text-lg text-slate-600">

@@ -110,7 +110,7 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                                             <Link
                                                                 key={link.href}
                                                                 href={link.href}
-                                                                className="text-sm text-slate-600 hover:text-primary hover:bg-slate-50 px-2 py-1.5 -mx-2 rounded-md transition-colors"
+                                                                className="text-sm text-slate-600 hover:text-primary hover:bg-slate-50 px-4 py-2 rounded-md transition-colors"
                                                             >
                                                                 {link.name}
                                                             </Link>

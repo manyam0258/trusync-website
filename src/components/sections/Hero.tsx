@@ -4,11 +4,11 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Play, Sparkles } from "lucide-react";
 
 export function Hero() {
     return (
-        <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50">
+        <section className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 pt-32 pb-16 lg:pt-40 lg:pb-20">
             {/* Enhanced Background Elements */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-3xl opacity-50" />
@@ -16,15 +16,15 @@ export function Hero() {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-primary/5 to-transparent rounded-full blur-3xl" />
             </div>
 
-            <Container className="relative z-10 py-20">
+            <Container className="relative z-10">
                 <div className="max-w-5xl mx-auto text-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <span className="inline-flex items-center px-4 py-2 mb-8 text-sm font-semibold text-primary bg-primary/10 rounded-full border border-primary/20">
-                            ✨ Your trusted ERPNext partner in Hyderabad
+                        <span className="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-semibold text-primary bg-primary/10 rounded-full border border-primary/20">
+                            <Sparkles className="h-4 w-4 shrink-0" aria-hidden /> Your trusted ERPNext partner in Hyderabad
                         </span>
                     </motion.div>
 
@@ -32,7 +32,7 @@ export function Hero() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold tracking-tight text-slate-900 mb-8 leading-tight"
+                        className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-tight"
                     >
                         The Leading{" "}
                         <span className="bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">
@@ -45,7 +45,7 @@ export function Hero() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.2 }}
-                        className="text-xl md:text-2xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed font-medium"
+                        className="text-lg md:text-xl text-slate-600 mb-8 max-w-3xl mx-auto leading-relaxed font-medium"
                     >
                         TruSync is an ERPNext consulting firm and Frappe partner in Hyderabad, Telangana. We specialize in custom ERP implementation, module customization, integration, and AI workflow automation to optimize your business processes.
                     </motion.p>
@@ -83,7 +83,7 @@ export function Hero() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.5 }}
-                        className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
+                        className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
                     >
                         {[
                             { value: "64+", label: "ERPNext Experts" },
@@ -92,7 +92,7 @@ export function Hero() {
                             { value: "98%", label: "Client Satisfaction" },
                         ].map((stat, index) => (
                             <div key={index} className="text-center">
-                                <div className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</div>
+                                <div className="text-3xl md:text-4xl font-bold text-primary mb-2">{stat.value}</div>
                                 <div className="text-sm md:text-base text-slate-600 font-medium">{stat.label}</div>
                             </div>
                         ))}

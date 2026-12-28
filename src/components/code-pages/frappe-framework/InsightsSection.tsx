@@ -46,8 +46,8 @@ export function InsightsSection() {
                                         <path className="text-slate-300" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" strokeWidth="8" strokeDasharray="22, 100" strokeDashoffset="-78" />
                                     </svg>
                                     {/* Labels */}
-                                    <span className="absolute top-0 right-0 text-[8px] text-slate-500">24%</span>
-                                    <span className="absolute bottom-4 left-0 text-[8px] text-slate-500">32%</span>
+                                    <span className="absolute top-0 right-0 text-xs text-slate-500">24%</span>
+                                    <span className="absolute bottom-4 left-0 text-xs text-slate-500">32%</span>
                                 </div>
 
                                 {/* Line Chart */}

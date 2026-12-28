@@ -17,7 +17,7 @@ import { CmsSection, useCms } from '@/components/code-pages/runtime';
 export function FrameworkHero() {
     const { t: __t, u: __u, m: __m } = useCms();
     return (
-        <CmsSection id="framew-s1"><section className="relative pt-32 pb-20 overflow-hidden bg-white">
+        <CmsSection id="framew-s1"><section className="relative pt-32 pb-14 overflow-hidden bg-white">
             {/* Background Gradient */}
             <div className="absolute inset-0 bg-gradient-to-b from-blue-50/50 to-white -z-10" />
 
@@ -28,7 +28,7 @@ export function FrameworkHero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
-                        <h1 className="text-4xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6">{__t("framew-s1.1", "The Operating System for")}{" "}<span className="text-blue-600">{__t("framew-s1.2", "Modern Business")}</span>
+                        <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mb-6">{__t("framew-s1.1", "The Operating System for")}{" "}<span className="text-blue-600">{__t("framew-s1.2", "Modern Business")}</span>
                         </h1>
                         <p className="text-lg lg:text-xl text-slate-600 mb-8 leading-relaxed">{__t("framew-s1.3", "A unified, open-source ecosystem that breaks down silos and powers your entire enterprise.")}</p>
                     </motion.div>

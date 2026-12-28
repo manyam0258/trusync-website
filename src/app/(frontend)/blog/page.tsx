@@ -53,7 +53,7 @@ export default async function BlogIndex({ searchParams }: Props) {
     <Section className="bg-white pt-32 md:pt-36">
       <Container>
         <header className="mb-8 max-w-3xl">
-          <h1 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">Blog</h1>
+          <h1 className="mb-4 text-4xl font-bold tracking-tight leading-tight text-slate-900 md:text-5xl">Blog</h1>
           <p className="text-lg text-slate-600">
             Guides and notes on ERPNext, Frappe, AI automation and data protection.
           </p>

@@ -56,7 +56,7 @@ const Page = () => {
     return (
         <div className="min-h-screen bg-white font-sans text-slate-800">
             {/* Hero Section */}
-            <CmsSection id="s1"><section className="relative overflow-hidden bg-slate-50 pt-32 pb-20 lg:pt-48 lg:pb-32">
+            <CmsSection id="s1"><section className="relative overflow-hidden bg-slate-50 pt-32 pb-16 lg:pt-48 lg:pb-20">
                 <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -136,7 +136,7 @@ const Page = () => {
             </section></CmsSection>
 
             {/* Stock Module - Central Nervous System */}
-            <CmsSection id="s2"><section className="py-24 bg-white relative overflow-hidden">
+            <CmsSection id="s2"><section className="pt-10 pb-24 md:pt-14 bg-white relative overflow-hidden">
                 <div className="container mx-auto px-4">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -519,7 +519,7 @@ const Page = () => {
                             className="absolute -top-6 -right-6 bg-orange-500 text-white p-4 rounded-2xl shadow-lg shadow-orange-500/30 hidden md:block"
                         >
                             <Lock className="w-8 h-8" />
-                            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-orange-600 px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap">{__t("s5.16", "Reserved")}</div>
+                            <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-orange-600 px-2 py-0.5 rounded text-xs font-bold whitespace-nowrap">{__t("s5.16", "Reserved")}</div>
                         </motion.div>
                     </motion.div>
                 </div>
@@ -837,7 +837,7 @@ const Page = () => {
                             className="lg:w-1/2"
                         >
                             <span className="text-blue-600 font-bold tracking-wider uppercase text-sm mb-2 block">{__t("s10.1", "The Buying Module")}</span>
-                            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-slate-900 leading-tight">{__t("s10.2", "Strategic")}{" "}<br />
+                            <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-slate-900 leading-tight">{__t("s10.2", "Strategic")}{" "}<br />
                                 <span className="text-blue-600">{__t("s10.3", "Procurement")}</span> <br />{__t("s10.4", "with ERPNext")}</h2>
                             <p className="text-xl text-slate-600 leading-relaxed mb-8">{__t("s10.5", "A comprehensive guide to the Procure-to-Pay lifecycle: from automated replenishment to data-driven supplier analysis.")}</p>
 
@@ -1032,7 +1032,7 @@ const Page = () => {
                                         <div className="grid grid-cols-4 bg-slate-50 border-b border-slate-200 text-sm font-bold text-slate-500">
                                             <div className="p-4">{__t("s11.4", "Criteria")}</div>
                                             <div className="p-4 text-center">{__t("s11.5", "Supplier A")}</div>
-                                            <div className="p-4 text-center bg-blue-600 text-white relative">{__t("s11.6", "Supplier B")}<div className="absolute top-0 right-0 bg-yellow-400 text-yellow-900 text-[10px] px-2 py-0.5 font-bold uppercase tracking-wide">{__t("s11.7", "Best Match")}</div>
+                                            <div className="p-4 text-center bg-blue-600 text-white relative">{__t("s11.6", "Supplier B")}<div className="absolute top-0 right-0 bg-yellow-400 text-yellow-900 text-xs px-2 py-0.5 font-bold uppercase tracking-wide">{__t("s11.7", "Best Match")}</div>
                                             </div>
                                             <div className="p-4 text-center">{__t("s11.8", "Supplier C")}</div>
                                         </div>
@@ -1222,7 +1222,7 @@ const Page = () => {
                                         {/* Intersection */}
                                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[20%] w-24 h-24 bg-slate-900 text-white rounded-full flex flex-col items-center justify-center shadow-xl z-10 border-4 border-white">
                                             <CheckCircle className="w-8 h-8 text-green-400 mb-1" />
-                                            <span className="text-[10px] font-bold uppercase tracking-wider">{__t("s13.7", "Match")}</span>
+                                            <span className="text-xs font-bold uppercase tracking-wider">{__t("s13.7", "Match")}</span>
                                             <span className="text-xs font-bold text-green-400">{__t("s13.8", "Approved")}</span>
                                         </div>
                                     </motion.div>
@@ -1439,7 +1439,7 @@ const Page = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                         >
-                            <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-slate-900">{__t("s16.1", "Strategic Insight:")}{" "}<span className="text-blue-600">{__t("s16.2", "Supplier Scorecards")}</span>
+                            <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s16.1", "Strategic Insight:")}{" "}<span className="text-blue-600">{__t("s16.2", "Supplier Scorecards")}</span>
                             </h2>
                             <p className="text-xl text-slate-600 max-w-3xl mx-auto">{__t("s16.3", "Move from transactional buying to strategic relationship management. Know who your best partners are.")}</p>
                         </motion.div>
@@ -1773,7 +1773,7 @@ const Page = () => {
                             <div className="relative h-64 flex items-center justify-center">
                                 <div className="absolute top-1/2 left-4 right-4 h-1 bg-blue-100 -translate-y-1/2"></div>
 
-                                <div className="flex justify-between w-full relative z-10 px-2">
+                                <div className="flex justify-between w-full relative z-10 px-6">
                                     <div className="flex flex-col items-center gap-2">
                                         <div className="w-12 h-12 bg-white rounded-full border-2 border-blue-500 flex items-center justify-center shadow-lg">
                                             <Users className="w-5 h-5 text-blue-500" />
@@ -1870,15 +1870,15 @@ const Page = () => {
                                     </div>
                                     <div className="space-y-2">
                                         <div className="bg-slate-50 p-2 rounded border border-slate-100">
-                                            <div className="text-slate-400 text-[10px]">{__t("s20.10", "Customer")}</div>
+                                            <div className="text-slate-500 text-xs">{__t("s20.10", "Customer")}</div>
                                             <div className="font-medium text-slate-700">{__t("s20.11", "TechCorp Inc.")}</div>
                                         </div>
                                         <div className="bg-slate-50 p-2 rounded border border-slate-100">
-                                            <div className="text-slate-400 text-[10px]">{__t("s20.12", "Item")}</div>
+                                            <div className="text-slate-500 text-xs">{__t("s20.12", "Item")}</div>
                                             <div className="font-medium text-slate-700">{__t("s20.13", "High-Performance Laptop")}</div>
                                         </div>
                                         <div className="bg-slate-50 p-2 rounded border border-slate-100">
-                                            <div className="text-slate-400 text-[10px]">{__t("s20.14", "Rate")}</div>
+                                            <div className="text-slate-500 text-xs">{__t("s20.14", "Rate")}</div>
                                             <div className="font-medium text-slate-700">$1200</div>
                                         </div>
                                     </div>
@@ -1890,22 +1890,22 @@ const Page = () => {
                                         <div className="w-8 h-8 bg-blue-600 rounded-lg"></div>
                                         <div className="text-right">
                                             <div className="font-bold text-slate-800 text-sm">{__t("s20.15", "INVOICE")}</div>
-                                            <div className="text-[10px] text-slate-500">{__t("s20.16", "#INV-2024-001")}</div>
+                                            <div className="text-xs text-slate-500">{__t("s20.16", "#INV-2024-001")}</div>
                                         </div>
                                     </div>
                                     <div className="border-b-2 border-slate-100 mb-4"></div>
                                     <div className="space-y-2 mb-4">
-                                        <div className="flex justify-between text-[10px] font-bold text-slate-700 bg-slate-50 p-1">
+                                        <div className="flex justify-between text-xs font-bold text-slate-700 bg-slate-50 p-1">
                                             <span>{__t("s20.17", "Item")}</span>
                                             <span>{__t("s20.18", "Amount")}</span>
                                         </div>
-                                        <div className="flex justify-between text-[10px] text-slate-600 px-1">
+                                        <div className="flex justify-between text-xs text-slate-600 px-1">
                                             <span>{__t("s20.19", "Laptop SKU-99")}</span>
                                             <span>$60,000</span>
                                         </div>
                                     </div>
                                     <div className="flex justify-between items-center pt-2 border-t border-slate-100">
-                                        <div className="text-[10px] font-bold text-slate-800">{__t("s20.20", "Total")}</div>
+                                        <div className="text-xs font-bold text-slate-800">{__t("s20.20", "Total")}</div>
                                         <div className="text-sm font-bold text-blue-600">$60,000</div>
                                     </div>
                                 </div>
@@ -2156,7 +2156,7 @@ const Page = () => {
                 <div className="absolute top-1/2 left-0 w-full h-1 bg-slate-50 -translate-y-1/2 pointer-events-none"></div>
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-slate-900">{__t("s24.1", "Flawless Fulfillment and Delivery")}</h2>
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s24.1", "Flawless Fulfillment and Delivery")}</h2>
                         <p className="text-xl text-slate-600 max-w-2xl mx-auto">{__t("s24.2", "Move from digital promise to physical delivery without data re-entry.")}</p>
                     </div>
 
@@ -2239,7 +2239,7 @@ const Page = () => {
                                 <h3 className="text-xl font-bold mb-6 flex items-center gap-3">
                                     <Database className="w-6 h-6 text-blue-400" />{__t("s24.5", "Stock Ledger")}</h3>
                                 <div className="space-y-4">
-                                    <div className="grid grid-cols-5 gap-2 text-[10px] font-bold text-slate-500 uppercase tracking-widest px-4">
+                                    <div className="grid grid-cols-5 gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest px-4">
                                         <div className="col-span-2">{__t("s24.6", "Item Code")}</div>
                                         <div>{__t("s24.7", "Wh")}</div>
                                         <div className="text-right">{__t("s24.8", "Open")}</div>
@@ -2292,7 +2292,7 @@ const Page = () => {
                             viewport={{ once: true }}
                         >
                             <div className="text-orange-600 font-bold tracking-widest uppercase text-sm mb-4">{__t("s25.1", "Financial Velocity")}</div>
-                            <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-slate-900 leading-tight">{__t("s25.2", "Faster Invoicing,")}{" "}<br /><span className="text-orange-600">{__t("s25.3", "Healthy Cash Flow")}</span>
+                            <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-slate-900 leading-tight">{__t("s25.2", "Faster Invoicing,")}{" "}<br /><span className="text-orange-600">{__t("s25.3", "Healthy Cash Flow")}</span>
                             </h2>
                             <p className="text-xl text-slate-600 mb-8 leading-relaxed">{__t("s25.4", "A sale isn't complete until the money is in the bank. Convert delivery notes to invoices instantly and monitor payments in real-time.")}</p>
 
@@ -2367,19 +2367,19 @@ const Page = () => {
                                     <History className="w-4 h-4 text-orange-500" />{__t("s25.17", "Aging Summary")}</h4>
                                 <div className="space-y-3">
                                     <div>
-                                        <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-1"><span>{__t("s25.18", "0-30 DAYS")}</span> <span>{__t("s25.19", "$45.5k")}</span></div>
+                                        <div className="flex justify-between text-xs font-bold text-slate-500 mb-1"><span>{__t("s25.18", "0-30 DAYS")}</span> <span>{__t("s25.19", "$45.5k")}</span></div>
                                         <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                                             <div className="h-full bg-green-500 w-[75%]"></div>
                                         </div>
                                     </div>
                                     <div>
-                                        <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-1"><span>{__t("s25.20", "30-60 DAYS")}</span> <span>{__t("s25.21", "$12.2k")}</span></div>
+                                        <div className="flex justify-between text-xs font-bold text-slate-500 mb-1"><span>{__t("s25.20", "30-60 DAYS")}</span> <span>{__t("s25.21", "$12.2k")}</span></div>
                                         <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                                             <div className="h-full bg-yellow-400 w-[20%]"></div>
                                         </div>
                                     </div>
                                     <div>
-                                        <div className="flex justify-between text-[10px] font-bold text-slate-500 mb-1"><span>{__t("s25.22", "60+ DAYS")}</span> <span>{__t("s25.23", "$3.1k")}</span></div>
+                                        <div className="flex justify-between text-xs font-bold text-slate-500 mb-1"><span>{__t("s25.22", "60+ DAYS")}</span> <span>{__t("s25.23", "$3.1k")}</span></div>
                                         <div className="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
                                             <div className="h-full bg-red-500 w-[5%]"></div>
                                         </div>
@@ -2395,7 +2395,7 @@ const Page = () => {
             <CmsSection id="s26">< section className="py-24 bg-white overflow-hidden" >
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl lg:text-5xl font-bold mb-4 text-slate-900">{__t("s26.1", "Strategic Insights & Sales Analytics")}</h2>
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s26.1", "Strategic Insights & Sales Analytics")}</h2>
                         <p className="text-xl text-slate-600 max-w-2xl mx-auto">{__t("s26.2", "Turn raw data into predictable revenue growth. Identify high-value territories and optimize your sales conversion funnel.")}</p>
                     </div>
 
@@ -2464,12 +2464,12 @@ const Page = () => {
                                                 transition={{ delay: 0.5 + (i * 0.1), duration: 1 }}
                                                 className="flex-1 bg-gradient-to-t from-blue-600 to-blue-400 rounded-t-lg relative group"
                                             >
-                                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
+                                                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-slate-900 text-xs font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">
                                                     ${h}{__t("s26.10", "k")}</div>
                                             </motion.div>
                                         ))}
                                     </div>
-                                    <div className="flex justify-between text-[10px] font-bold text-slate-500 mt-4 px-2 tracking-widest">
+                                    <div className="flex justify-between text-xs font-bold text-slate-500 mt-4 px-2 tracking-widest">
                                         <span>{__t("s26.11", "JAN")}</span><span>{__t("s26.12", "FEB")}</span><span>{__t("s26.13", "MAR")}</span><span>{__t("s26.14", "APR")}</span><span>{__t("s26.15", "MAY")}</span><span>{__t("s26.16", "JUN")}</span><span>{__t("s26.17", "JUL")}</span>
                                     </div>
                                 </motion.div>
@@ -2533,7 +2533,7 @@ const Page = () => {
                                             <div className="text-xs font-bold text-slate-400">{__t("s27.6", "Main Store - Register 01")}</div>
                                         </div>
                                         <div className="flex items-center gap-3">
-                                            <div className="flex items-center gap-2 bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-[10px] font-bold animate-pulse">
+                                            <div className="flex items-center gap-2 bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-xs font-bold animate-pulse">
                                                 <div className="w-2 h-2 bg-green-500 rounded-full"></div>{__t("s27.7", "OFFLINE MODE ACTIVE")}</div>
                                             <WifiOff className="w-4 h-4 text-slate-500" />
                                         </div>
@@ -2667,7 +2667,7 @@ const Page = () => {
             </section ></CmsSection>
 
             {/* CTA Section */}
-            <CmsSection id="s29">< section className="py-20 bg-blue-600 text-white" >
+            <CmsSection id="s29">< section className="py-20 bg-primary text-white" >
                 <div className="container mx-auto px-4 text-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -2675,10 +2675,10 @@ const Page = () => {
                         viewport={{ once: true }}
                     >
                         <h2 className="text-3xl lg:text-4xl font-bold mb-6">{__t("s29.1", "Ready to Optimize Your Supply Chain?")}</h2>
-                        <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">{__t("s29.2", "Join thousands of businesses using ERPNext to gain total visibility and control over their inventory.")}</p>
+                        <p className="text-xl text-white/85 mb-8 max-w-2xl mx-auto">{__t("s29.2", "Join thousands of businesses using ERPNext to gain total visibility and control over their inventory.")}</p>
                         <Link
                             href={__u("s29.3", "/#contact")}
-                            className="inline-flex items-center justify-center px-10 py-4 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-colors text-lg"
+                            className="inline-flex items-center justify-center px-10 py-4 bg-white text-primary font-bold rounded-lg hover:bg-slate-50 transition-colors text-lg"
                         >{__t("s29.4", "Book a Free Consultation")}</Link>
                     </motion.div>
                 </div>

@@ -32,8 +32,8 @@ export function DpFlowSection({ block: b }: { block: { eyebrow?: string; heading
             {arr(tab.steps).map((s, i, all) => (
               <div key={s.id ?? i} className="relative">
                 <div className={`${card} h-full p-5 ${i === all.length - 1 ? 'ring-2 ring-[#008DAA]/30' : ''}`}>
-                  <div className="mb-4 flex items-center justify-between"><IconTile name={s.icon} tone="violet" size="sm" /><span className="font-mono text-[11px] text-slate-400">{num(i)}</span></div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">{s.label}</p>
+                  <div className="mb-4 flex items-center justify-between"><IconTile name={s.icon} tone="violet" size="sm" /><span className="font-mono text-xs text-slate-500">{num(i)}</span></div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{s.label}</p>
                   <p className="mt-1.5 font-semibold text-[var(--dp-ink)]">{s.value}</p>
                 </div>
                 {i < all.length - 1 && <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-[#008DAA] text-white shadow md:flex"><ArrowRight className="h-3.5 w-3.5" /></span>}
@@ -104,7 +104,7 @@ export function DpUseCasesSection({ block: b }: { block: { eyebrow?: string; hea
               className={`flex w-full items-center gap-3 rounded-2xl border bg-white px-4 py-4 text-left transition-all ${i === active ? 'border-[#008DAA]/40 shadow-md shadow-[#008DAA]/10' : 'border-[var(--dp-line)] hover:border-[#008DAA]/30'}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${i === active ? 'bg-[#008DAA] text-white' : 'bg-[#E6F6F9] text-[#008DAA]'}`}><DpIcon name={it.icon} className="h-4 w-4" /></span>
               <span className={`flex-1 font-medium ${i === active ? 'text-[var(--dp-ink)]' : 'text-slate-600'}`}>{it.title}</span>
-              <span className="font-mono text-[11px] text-slate-400">{num(i)}</span>
+              <span className="font-mono text-xs text-slate-500">{num(i)}</span>
             </button>
           ))}
         </div>
@@ -114,11 +114,11 @@ export function DpUseCasesSection({ block: b }: { block: { eyebrow?: string; hea
             <h3 className="mt-3 text-2xl font-bold">{u.title}</h3>
             {u.scenario && (
               <div className="mt-6 flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/10"><DpIcon name="User" className="h-3.5 w-3.5" /></span>
-                <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">Scenario</p><p className="mt-1 text-sm leading-relaxed text-slate-200">{u.scenario}</p></div></div>
+                <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Scenario</p><p className="mt-1 text-sm leading-relaxed text-slate-200">{u.scenario}</p></div></div>
             )}
             {u.approach && (
               <div className="mt-5 flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#008DAA]"><DpIcon name="ShieldCheck" className="h-3.5 w-3.5" /></span>
-                <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5EEAD4]">With Sentinel DPDP</p><p className="mt-1 text-sm leading-relaxed text-slate-200">{u.approach}</p></div></div>
+                <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5EEAD4]">With Sentinel DPDP</p><p className="mt-1 text-sm leading-relaxed text-slate-200">{u.approach}</p></div></div>
             )}
           </div>
           <div className="flex items-center border-t border-white/10 bg-white/[0.03] p-6 md:border-l md:border-t-0">
@@ -243,7 +243,7 @@ export function DpShowcaseSection({ block: b }: { block: { eyebrow?: string; hea
           {tabs.map((x, i) => (
             <button key={x.id ?? i} role="tab" aria-selected={i === active} onClick={() => setActive(i)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${i === active ? 'bg-[#E6F6F9] ring-1 ring-[#008DAA]/25' : 'hover:bg-slate-50'}`}>
               <IconTile name={x.icon} tone={i === active ? 'teal' : 'sky'} size="sm" />
-              <span><span className="block text-sm font-semibold text-[var(--dp-ink)]">{x.title}</span>{x.subtitle && <span className="block text-[11px] uppercase tracking-wide text-slate-400">{x.subtitle}</span>}</span>
+              <span><span className="block text-sm font-semibold text-[var(--dp-ink)]">{x.title}</span>{x.subtitle && <span className="block text-xs uppercase tracking-wide text-slate-400">{x.subtitle}</span>}</span>
             </button>
           ))}
         </div>
@@ -265,9 +265,9 @@ export function DpShowcaseSection({ block: b }: { block: { eyebrow?: string; hea
                 <div className="flex h-56 items-end gap-3 border-b border-l border-slate-100 px-2">
                   {data.map((d, i) => (
                     <div key={d.id ?? i} className="flex flex-1 flex-col items-center justify-end gap-1">
-                      <span className="font-mono text-[11px] text-slate-500">{d.value}</span>
+                      <span className="font-mono text-xs text-slate-500">{d.value}</span>
                       <div className="w-full rounded-t-md bg-gradient-to-t from-[#008DAA] to-[#22C3D6]" style={{ height: `${((d.value ?? 0) / max) * 170}px` }} />
-                      <span className="mt-1 h-8 text-center text-[10px] leading-tight text-slate-500">{d.label}</span>
+                      <span className="mt-1 h-8 text-center text-xs leading-tight text-slate-500">{d.label}</span>
                     </div>
                   ))}
                 </div>

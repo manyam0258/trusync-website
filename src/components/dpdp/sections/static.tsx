@@ -28,7 +28,7 @@ function HeroVisual(b: HeroProps) {
           <div className="grid grid-cols-3 gap-3 p-5">
             {rows.slice(0, 3).map((r, i) => (
               <div key={r.id ?? i} className="rounded-xl border border-[var(--dp-line)] p-3">
-                <p className="text-[11px] text-slate-500">{r.label}</p>
+                <p className="text-xs text-slate-500">{r.label}</p>
                 <p className="mt-1 text-xl font-bold text-[var(--dp-ink)]">{r.meta}</p>
                 <div className="mt-2 h-1.5 rounded-full bg-slate-100"><div className={`h-1.5 rounded-full ${TONE[toneOf(null, i)].bar}`} style={{ width: `${55 + i * 15}%` }} /></div>
               </div>
@@ -48,7 +48,7 @@ function HeroVisual(b: HeroProps) {
             <IconTile name={b.visual === 'record' ? 'FileText' : 'UserCheck'} />
             <div>
               <p className="text-sm font-semibold text-[var(--dp-ink)]">{b.visualTitle}</p>
-              {b.visualSubtitle && <p className="font-mono text-[11px] text-slate-500">{b.visualSubtitle}</p>}
+              {b.visualSubtitle && <p className="font-mono text-xs text-slate-500">{b.visualSubtitle}</p>}
             </div>
           </div>
           <ul className="space-y-2">
@@ -56,7 +56,7 @@ function HeroVisual(b: HeroProps) {
               <li key={r.id ?? i} className="flex items-center justify-between gap-3 rounded-xl border border-[var(--dp-line)] px-3 py-2.5">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-slate-800">{r.label}</p>
-                  {r.meta && <p className="truncate font-mono text-[10px] text-slate-500">{r.meta}</p>}
+                  {r.meta && <p className="truncate font-mono text-xs text-slate-500">{r.meta}</p>}
                 </div>
                 {b.visual === 'toggles' ? (
                   <span aria-hidden className={`relative h-5 w-9 shrink-0 rounded-full ${r.status === 'off' || r.status === 'withdrawn' ? 'bg-slate-200' : 'bg-[#008DAA]'}`}>
@@ -79,7 +79,7 @@ function HeroVisual(b: HeroProps) {
       {b.statValue && (
         <div className="absolute -bottom-6 -left-4 flex items-center gap-3 rounded-2xl bg-[var(--dp-navy)] px-4 py-3 text-white shadow-xl">
           <ShieldCheck className="h-6 w-6 text-[#5EEAD4]" />
-          <div><p className="text-lg font-bold leading-none">{b.statValue}</p>{b.statLabel && <p className="mt-1 text-[11px] text-slate-300">{b.statLabel}</p>}</div>
+          <div><p className="text-lg font-bold leading-none">{b.statValue}</p>{b.statLabel && <p className="mt-1 text-xs text-slate-300">{b.statLabel}</p>}</div>
         </div>
       )}
     </div>
@@ -90,9 +90,9 @@ export function DpHeroSection({ block: b, first }: { block: HeroProps; first?: b
   const centered = b.layout === 'centered'
   const crumbs = arr(b.breadcrumb)
   return (
-    <section className={`relative overflow-hidden bg-gradient-to-b from-[#F1FAFC] to-white ${first ? 'pt-28 md:pt-32' : 'pt-12'} pb-16 md:pb-24`}>
+    <section className={`relative overflow-hidden bg-gradient-to-b from-[#F1FAFC] to-white ${first ? 'flex min-h-svh flex-col justify-center pt-28 md:pt-32 pb-20' : 'pt-12 pb-16 md:pb-20'}`}>
       <div className="pointer-events-none absolute inset-0 -z-0 bg-[radial-gradient(ellipse_at_top_right,rgba(0,141,170,0.12),transparent_55%)]" aria-hidden />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {crumbs.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
             <House className="h-3.5 w-3.5" aria-hidden />
@@ -111,7 +111,7 @@ export function DpHeroSection({ block: b, first }: { block: HeroProps; first?: b
                 <span className="h-1.5 w-1.5 rounded-full bg-[#008DAA]" />{b.eyebrow}
               </span>
             )}
-            <h1 className={`font-bold leading-[1.08] tracking-tight text-[var(--dp-ink)] ${centered ? 'text-4xl md:text-6xl' : 'text-4xl md:text-5xl'}`}><Highlight text={b.heading} /></h1>
+            <h1 className={`font-bold leading-[1.08] tracking-tight text-[var(--dp-ink)] ${centered ? 'text-4xl md:text-5xl' : 'text-4xl md:text-5xl'}`}><Highlight text={b.heading} /></h1>
             {b.subheading && <p className={`mt-6 text-lg leading-relaxed text-slate-600 ${centered ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>{b.subheading}</p>}
             {b.note && <p className={`mt-4 text-sm leading-relaxed text-slate-500 ${centered ? 'mx-auto max-w-2xl' : 'max-w-xl'}`}>{b.note}</p>}
             {(hasLink(b.primary) || hasLink(b.secondary)) && (
@@ -148,7 +148,7 @@ export function DpCardsSection({ block: b }: { block: { eyebrow?: string; headin
           const body = (
             <div className={`group relative h-full p-6 transition-shadow ${dark ? darkCard : card} ${it.url ? 'hover:shadow-lg hover:shadow-slate-200/60' : ''}`}>
               {b.variant === 'tagged' ? (
-                it.tag && <span className={`mb-4 inline-block rounded-full px-2.5 py-1 font-mono text-[11px] font-medium ${TONE[tone].tile}`}>{it.tag}</span>
+                it.tag && <span className={`mb-4 inline-block rounded-full px-2.5 py-1 font-mono text-xs font-medium ${TONE[tone].tile}`}>{it.tag}</span>
               ) : b.variant === 'compact' ? null : (
                 <div className="mb-5 flex items-start justify-between">
                   <IconTile name={it.icon} tone={tone} />
@@ -199,7 +199,7 @@ export function DpTimelineSection({ block: b }: { block: { eyebrow?: string; hea
         <div className="absolute left-0 top-[3.1rem] h-1 rounded-full bg-gradient-to-r from-[#008DAA] to-[#0EA5C6]" style={{ width: `${today}%` }} />
         {b.showToday !== false && (
           <div className="absolute top-0 -translate-x-1/2 text-center" style={{ left: `${today}%` }}>
-            <span className="rounded-full bg-[var(--dp-navy)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">Today</span>
+            <span className="rounded-full bg-[var(--dp-navy)] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white">Today</span>
           </div>
         )}
         <div className="relative flex justify-between">
@@ -343,7 +343,7 @@ export function DpRecordsSection({ block: b }: { block: { eyebrow?: string; head
           </div>
           <div className="overflow-x-auto p-5">
             <table className="w-full min-w-[720px] text-left text-xs">
-              <thead className="text-[10px] uppercase tracking-wider text-slate-400">
+              <thead className="text-xs uppercase tracking-wider text-slate-500">
                 <tr>{['Ref', 'Purpose', 'Detail', 'Channel', 'Status', 'Source', 'Notice', 'Time'].map((h) => <th key={h} className="border-b border-[var(--dp-line)] pb-2 pr-4 font-semibold">{h}</th>)}</tr>
               </thead>
               <tbody>
@@ -370,7 +370,7 @@ function HubRow({ items }: { items?: Node[] }) {
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
       {arr(items).map((n, i) => (
         <div key={n.id ?? i} className="flex flex-col items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2 py-3 text-center">
-          <DpIcon name={n.icon} className="h-4 w-4 text-[#5EEAD4]" /><span className="text-[11px] text-slate-300">{n.label}</span>
+          <DpIcon name={n.icon} className="h-4 w-4 text-[#5EEAD4]" /><span className="text-xs text-slate-300">{n.label}</span>
         </div>
       ))}
     </div>
@@ -382,18 +382,18 @@ export function DpHubSection({ block: b }: { block: { eyebrow?: string; heading?
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} dark />
       <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className={`${darkCard} p-5`}>
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">{b.topLabel}</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{b.topLabel}</p>
           <HubRow items={b.top} />
           <div className="my-4 flex flex-col items-center">
             <span className="h-5 w-px bg-gradient-to-b from-transparent to-[#5EEAD4]" />
             <div className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#5EEAD4]/40 bg-gradient-to-r from-[#008DAA]/25 to-[#0EA5C6]/10 px-4 py-3">
               <span className="flex items-center gap-2 font-semibold text-white"><ShieldCheck className="h-5 w-5 text-[#5EEAD4]" />{b.coreName}</span>
-              {b.coreStatus && <span className="font-mono text-[11px] text-[#5EEAD4]">{b.coreStatus}</span>}
+              {b.coreStatus && <span className="font-mono text-xs text-[#5EEAD4]">{b.coreStatus}</span>}
             </div>
             <span className="h-5 w-px bg-gradient-to-b from-[#5EEAD4] to-transparent" />
           </div>
           <HubRow items={b.bottom} />
-          <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">{b.bottomLabel}</p>
+          <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{b.bottomLabel}</p>
         </div>
         <div className="space-y-3">
           {arr(b.points).map((p, i) => (
@@ -418,10 +418,10 @@ export function DpWorkflowSection({ block: b }: { block: { eyebrow?: string; hea
         {steps.map((s, i) => (
           <li key={s.id ?? i} className={`${card} relative overflow-hidden p-4 ${i === 0 ? 'ring-2 ring-[#008DAA]/40' : ''}`}>
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#008DAA] to-[#0EA5C6]" aria-hidden />
-            <div className="mt-1 flex items-center justify-between"><IconTile name={s.icon} size="sm" /><span className="font-mono text-[11px] text-slate-400">{num(i)}</span></div>
+            <div className="mt-1 flex items-center justify-between"><IconTile name={s.icon} size="sm" /><span className="font-mono text-xs text-slate-400">{num(i)}</span></div>
             <p className="mt-4 text-sm font-semibold text-[var(--dp-ink)]">{s.title}</p>
             {s.text && <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{s.text}</p>}
-            {s.code && <p className="mt-3 truncate rounded-md bg-[var(--dp-soft)] px-2 py-1 font-mono text-[10px] text-slate-500">{s.code}</p>}
+            {s.code && <p className="mt-3 truncate rounded-md bg-[var(--dp-soft)] px-2 py-1 font-mono text-xs text-slate-500">{s.code}</p>}
           </li>
         ))}
       </ol>
@@ -442,12 +442,12 @@ export function DpResourcesSection({ block: b }: { block: { eyebrow?: string; he
               <div className={`relative h-40 bg-gradient-to-br ${ART[i % ART.length]}`}>
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(255,255,255,0.25),transparent_45%)]" />
                 <div className="absolute bottom-4 left-5 right-5">
-                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white ring-1 ring-white/25">Sentinel DPDP</span>
+                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-white ring-1 ring-white/25">Sentinel DPDP</span>
                   <p className="mt-3 line-clamp-2 text-lg font-bold leading-snug text-white">{r.title}</p>
                 </div>
               </div>
               <div className="p-5">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#008DAA]">{r.kind}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#008DAA]">{r.kind}</p>
                 <h3 className="mt-2 font-semibold text-[var(--dp-ink)]">{r.title}</h3>
                 {r.text && <p className="mt-2 text-sm text-slate-500">{r.text}</p>}
                 {r.meta && <p className="mt-3 text-xs text-slate-400">{r.meta}</p>}

@@ -41,7 +41,7 @@ export function POSSection() {
                                     <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
                                     <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
                                 </span>
-                                <span className="text-[10px] text-slate-400 font-mono">{__t("possec-s1.3", "POS Terminal #04 • Online")}</span>
+                                <span className="text-xs text-slate-400 font-mono">{__t("possec-s1.3", "POS Terminal #04 • Online")}</span>
                             </div>
 
                             {/* POS UI */}
@@ -177,8 +177,8 @@ function ProductCard({ name, price, color, icon }: any) {
                 {icon}
             </div>
             <div className="text-center">
-                <div className="text-[10px] font-bold text-slate-700">{name}</div>
-                <div className="text-[10px] text-slate-500 font-mono">{price}</div>
+                <div className="text-xs font-bold text-slate-700">{name}</div>
+                <div className="text-xs text-slate-500 font-mono">{price}</div>
             </div>
         </motion.div>
     )
@@ -190,7 +190,7 @@ function CartItem({ name, price, qty }: any) {
         <div className="flex justify-between items-center text-sm border-b border-slate-100 pb-2">
             <div>
                 <div className="font-medium text-slate-700">{name}</div>
-                <div className="text-[10px] text-slate-400">{__t("possec-x.1", "Qty:")}{" "}{qty}</div>
+                <div className="text-xs text-slate-400">{__t("possec-x.1", "Qty:")}{" "}{qty}</div>
             </div>
             <div className="font-semibold text-slate-700">{price}</div>
         </div>

@@ -14,14 +14,14 @@ export default function HRPayrollPage() {
     return (
         <div className="min-h-screen bg-white font-sans text-slate-900">
             {/* Hero Section */}
-            <CmsSection id="s1"><section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <CmsSection id="s1"><section className="relative pt-32 pb-16 lg:pt-48 lg:pb-20 overflow-hidden">
                 <div className="container mx-auto px-4">
                     <div className="flex flex-col lg:flex-row items-center gap-16">
                         <div className="lg:w-1/2 z-10">
                             <motion.h1
                                 initial={{ opacity: 0, y: 20 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="text-4xl lg:text-6xl font-bold leading-tight mb-6"
+                                className="text-4xl lg:text-5xl font-bold leading-tight mb-6"
                             >{__t("s1.1", "Frappe HR & ERPNext:")}{" "}<br />
                                 <span className="text-slate-900">{__t("s1.2", "People, Not Paperwork.")}</span>
                             </motion.h1>
@@ -49,6 +49,10 @@ export default function HRPayrollPage() {
                             >
                                 <img
                                     src={__m("s1.5", "/assets/hero-team.png")}
+                                    width={1200}
+                                    height={900}
+                                    loading="lazy"
+                                    decoding="async"
                                     alt={__t("s1.6", "Frappe HR Team Collaboration")}
                                     className="w-full h-full object-cover object-[80%_center]"
                                 />
@@ -59,7 +63,7 @@ export default function HRPayrollPage() {
             </section></CmsSection>
 
             {/* Why Choose Frappe HR? */}
-            <CmsSection id="s2"><section className="py-20 bg-white border-b border-slate-100">
+            <CmsSection id="s2"><section className="pt-10 pb-20 md:pt-14 bg-white border-b border-slate-100">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl font-bold text-slate-900">{__t("s2.1", "Why Choose Frappe HR?")}</h2>
@@ -102,7 +106,7 @@ export default function HRPayrollPage() {
             <CmsSection id="s3"><section className="py-20 bg-slate-50 border-b border-slate-200 overflow-hidden">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-16">
-                        <h2 className="text-4xl font-bold mb-4 text-slate-900">{__t("s3.1", "Built on the Frappe Framework")}</h2>
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s3.1", "Built on the Frappe Framework")}</h2>
                         <p className="text-lg text-slate-600">{__t("s3.2", "A powerful, low-code foundation that powers the world's best open-source ERP.")}</p>
                     </div>
 
@@ -165,7 +169,7 @@ export default function HRPayrollPage() {
             <CmsSection id="s4"><section className="py-24 bg-white overflow-hidden">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-20">
-                        <h2 className="text-4xl font-bold mb-4 text-slate-900">{__t("s4.1", "Everything Under One Roof")}</h2>
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s4.1", "Everything Under One Roof")}</h2>
                         <p className="text-xl text-slate-500">{__t("s4.2", "A unified ecosystem for your entire workforce.")}</p>
                     </div>
 
@@ -263,7 +267,7 @@ export default function HRPayrollPage() {
             {/* Strategic Talent Acquisition */}
             <CmsSection id="s5"><section className="py-24 bg-white">
                 <div className="container mx-auto px-4 text-center mb-16">
-                    <h2 className="text-4xl font-bold mb-16 text-blue-700">{__t("s5.1", "Strategic Talent Acquisition")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-blue-700">{__t("s5.1", "Strategic Talent Acquisition")}</h2>
 
                     <div className="flex flex-col lg:flex-row items-center justify-center gap-8 relative">
                         {[
@@ -319,7 +323,7 @@ export default function HRPayrollPage() {
             {/* Frictionless Onboarding */}
             <CmsSection id="s6"><section className="py-24 bg-slate-50">
                 <div className="container mx-auto px-4">
-                    <h2 className="text-4xl font-bold mb-12 text-center text-slate-900">{__t("s6.1", "Frictionless Onboarding & Lifecycle Management")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-center text-slate-900">{__t("s6.1", "Frictionless Onboarding & Lifecycle Management")}</h2>
 
                     {/* Features Grid - Full Width */}
                     <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
@@ -359,7 +363,7 @@ export default function HRPayrollPage() {
                             >
                                 <h4 className="text-center font-bold mb-4 text-slate-800 text-sm">{__t("s6.10", "Employee Skill Map")}</h4>
                                 <div className="relative aspect-square">
-                                    <svg viewBox="0 0 100 100" className="w-full h-full text-[8px] font-medium text-slate-400">
+                                    <svg viewBox="0 0 100 100" className="w-full h-full text-xs font-medium text-slate-500">
                                         {/* Background Grid (Pentagons) */}
                                         {[20, 35, 50].map((r, i) => (
                                             <polygon
@@ -492,7 +496,7 @@ export default function HRPayrollPage() {
                             </motion.div>
                         </div>
                         <div className="lg:w-1/2">
-                            <h2 className="text-4xl font-bold mb-6 text-slate-900">{__t("s7.6", "Precision in Time & Attendance")}</h2>
+                            <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-slate-900">{__t("s7.6", "Precision in Time & Attendance")}</h2>
                             <div className="space-y-8">
                                 {[
                                     { icon: MapPin, title: __t("s7.7", "Smart Check-ins"), desc: __t("s7.8", "Geolocation validation for field staff.") },
@@ -526,7 +530,7 @@ export default function HRPayrollPage() {
             {/* Transparent Leave Management */}
             <CmsSection id="s8"><section className="py-24 bg-slate-50">
                 <div className="container mx-auto px-4">
-                    <h2 className="text-4xl font-bold mb-16 text-center text-slate-900">{__t("s8.1", "Transparent Leave Management")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-center text-slate-900">{__t("s8.1", "Transparent Leave Management")}</h2>
                     <div className="flex flex-col lg:flex-row gap-12 items-center">
                         {/* Calendar UI Mockup */}
                         <motion.div
@@ -609,7 +613,7 @@ export default function HRPayrollPage() {
             {/* Expenses & Claims */}
             <CmsSection id="s9"><section className="py-24 bg-white">
                 <div className="container mx-auto px-4">
-                    <h2 className="text-4xl font-bold mb-16 text-center text-slate-900">{__t("s9.1", "Expenses, Claims & Accounting Integration")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-center text-slate-900">{__t("s9.1", "Expenses, Claims & Accounting Integration")}</h2>
 
                     <div className="grid lg:grid-cols-2 gap-16 items-center">
                         {/* Diagram */}
@@ -687,7 +691,7 @@ export default function HRPayrollPage() {
             {/* Automated Payroll Processing */}
             <CmsSection id="s10"><section className="py-24 bg-white overflow-hidden">
                 <div className="container mx-auto px-4">
-                    <h2 className="text-4xl font-bold mb-16 text-center text-slate-900">{__t("s10.1", "Automated Payroll Processing")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-center text-slate-900">{__t("s10.1", "Automated Payroll Processing")}</h2>
 
                     <div className="flex flex-col lg:flex-row gap-16 items-center">
                         <div className="lg:w-1/2 relative">
@@ -784,7 +788,7 @@ export default function HRPayrollPage() {
             {/* Payroll: The Foundation - Revamped */}
             <CmsSection id="s11"><section className="py-24 bg-slate-50">
                 <div className="container mx-auto px-4">
-                    <h2 className="text-4xl font-bold mb-16 text-center text-slate-900">{__t("s11.1", "Payroll: The Foundation")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-center text-slate-900">{__t("s11.1", "Payroll: The Foundation")}</h2>
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         <div className="space-y-6">
                             {[
@@ -874,7 +878,7 @@ export default function HRPayrollPage() {
             {/* Compliance, Taxation & Benefits */}
             <CmsSection id="s12"><section className="py-24 bg-white">
                 <div className="container mx-auto px-4 text-center">
-                    <h2 className="text-4xl font-bold mb-16 text-slate-900">{__t("s12.1", "Compliance, Taxation & Benefits")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-slate-900">{__t("s12.1", "Compliance, Taxation & Benefits")}</h2>
                     <div className="grid md:grid-cols-3 gap-8">
                         {[
                             { icon: FileText, title: __t("s12.2", "Tax Exemption Declaration"), desc: __t("s12.3", "Digital submission of proofs and exemptions.") },
@@ -903,7 +907,7 @@ export default function HRPayrollPage() {
             {/* Performance & Talent Development - Revamped */}
             <CmsSection id="s13"><section className="py-24 bg-slate-50 overflow-hidden">
                 <div className="container mx-auto px-4">
-                    <h2 className="text-4xl font-bold mb-16 text-center text-slate-900">{__t("s13.1", "Performance & Talent Development")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-center text-slate-900">{__t("s13.1", "Performance & Talent Development")}</h2>
                     <div className="flex flex-col lg:flex-row items-center gap-12">
                         <div className="lg:w-1/2 space-y-8">
                             {[
@@ -1027,7 +1031,7 @@ export default function HRPayrollPage() {
             {/* HR in Your Pocket */}
             <CmsSection id="s14"><section className="py-24 bg-white">
                 <div className="container mx-auto px-4 mb-16 text-center">
-                    <h2 className="text-4xl font-bold mb-4 text-slate-900">{__t("s14.1", "HR in Your Pocket")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s14.1", "HR in Your Pocket")}</h2>
                     <p className="text-lg text-slate-600">{__t("s14.2", "Full functionality on the go using our PWA-ready mobile interface.")}</p>
                 </div>
 
@@ -1114,7 +1118,7 @@ export default function HRPayrollPage() {
             {/* Disconnected Systems Cost */}
             <CmsSection id="s15"><section className="py-24 bg-white overflow-hidden">
                 <div className="container mx-auto px-4 text-center mb-16">
-                    <h2 className="text-4xl font-bold mb-16 text-slate-900">{__t("s15.1", "The Cost of Disconnected Systems")}</h2>
+                    <h2 className="text-3xl lg:text-4xl font-bold mb-6 text-slate-900">{__t("s15.1", "The Cost of Disconnected Systems")}</h2>
 
                     <div className="relative max-w-4xl mx-auto mb-20">
                         {/* Messy Lines SVG Background */}

@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Payload local uploads (production uses object storage)
 /media/
+
+#ignoring .md file
+*.md

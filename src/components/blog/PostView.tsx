@@ -168,7 +168,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
 
           {(tags.length > 0 || keywords.length > 0) && (
             <section aria-labelledby="post-topics" className="mt-16 border-t border-slate-200 pt-8">
-              <h2 id="post-topics" className="mb-4 text-lg font-semibold text-slate-900">Topics in this post</h2>
+              <h2 id="post-topics" className="mb-6 text-2xl font-semibold text-slate-900">Topics in this post</h2>
               <TagList tags={tags} />
               {keywords.length > 0 && (
                 <p className="mt-4 text-sm leading-6 text-slate-600">
@@ -185,7 +185,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
 
           {cta?.heading && (
             <aside className="mt-16 rounded-2xl bg-slate-900 p-8 text-white">
-              <h2 className="mb-3 text-2xl font-bold">{cta.heading}</h2>
+              <h2 className="mb-6 text-xl font-bold">{cta.heading}</h2>
               {cta.body && <p className="mb-6 text-slate-300">{cta.body}</p>}
               <Button asChild size="lg">
                 <Link href={ctaUrl}>{cta.buttonLabel || 'Contact us'}</Link>
@@ -195,7 +195,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
 
           {author?.bio && (
             <aside className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6">
-              <h2 className="mb-2 text-lg font-semibold text-slate-900">{author.name || 'About the author'}</h2>
+              <h2 className="mb-6 text-lg font-semibold text-slate-900">{author.name || 'About the author'}</h2>
               <p className="text-slate-600">{author.bio}</p>
             </aside>
           )}

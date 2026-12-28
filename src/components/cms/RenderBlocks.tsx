@@ -117,7 +117,8 @@ function renderBlock(block: Block, index: number) {
   const key = block.id ?? `${block.blockType}-${index}`
   const anchor = typeof block.anchor === 'string' && block.anchor ? block.anchor : undefined
   // The site header is fixed, so the first section needs room underneath it.
-  const top = index === 0 ? 'pt-32 md:pt-36' : ''
+  // The section right after the hero gets a tighter top so the hero ends cleanly instead of leaving a blank band.
+  const top = index === 0 ? 'pt-32 md:pt-36' : index === 1 ? 'pt-10 md:pt-14' : ''
   switch (block.blockType) {
     case 'hero': {
       const b = block as Block & {
@@ -126,7 +127,9 @@ function renderBlock(block: Block, index: number) {
         variant?: 'split' | 'centered' | 'dark'; stats?: { id?: string; value: string; label: string }[]
       }
       const variant = b.variant ?? 'split'
-      const dark = variant === 'dark'
+      // Heroes are light site-wide: stored 'dark' heroes render exactly like 'split'.
+      const dark = false
+      const hasImage = isMedia(b.image) && !!(b.image as MediaDoc).url
       const H = index === 0 ? 'h1' : 'h2'
       const heading = <Highlighted text={b.heading} />
       const buttons = (
@@ -140,10 +143,10 @@ function renderBlock(block: Block, index: number) {
         </div>
       )
       const stats = b.stats?.length ? (
-        <div className={`mt-16 grid max-w-4xl grid-cols-2 gap-8 md:grid-cols-4 ${variant === 'centered' ? 'mx-auto' : ''}`}>
+        <div className={`mt-12 grid max-w-4xl grid-cols-2 gap-8 md:grid-cols-4 ${variant === 'centered' ? 'mx-auto' : ''}`}>
           {b.stats.map((s, i) => (
             <div key={s.id ?? i} className="text-center">
-              <div className="mb-2 text-4xl font-bold text-primary md:text-5xl">{s.value}</div>
+              <div className="mb-2 text-3xl font-bold text-primary md:text-4xl">{s.value}</div>
               <div className={`text-sm font-medium md:text-base ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{s.label}</div>
             </div>
           ))}
@@ -151,20 +154,20 @@ function renderBlock(block: Block, index: number) {
       ) : null
       if (variant === 'centered') {
         return (
-          <section key={key} id={anchor} className={`relative flex min-h-[80vh] items-center overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 ${index === 0 ? 'pt-28 md:pt-32' : ''}`}>
+          <section key={key} id={anchor} className={`relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-blue-50 ${index === 0 ? 'pt-32 pb-16 md:pt-36 lg:pb-20' : 'py-16'}`}>
             <div className="pointer-events-none absolute inset-0 overflow-hidden">
               <div className="absolute right-0 top-0 h-[600px] w-[600px] rounded-full bg-primary/10 opacity-50 blur-3xl" />
               <div className="absolute bottom-0 left-0 h-[500px] w-[500px] rounded-full bg-blue-400/10 opacity-50 blur-3xl" />
             </div>
-            <Container className="relative z-10 py-20">
+            <Container className="relative z-10">
               <div className="mx-auto max-w-5xl text-center">
                 {b.eyebrow && (
-                  <span className="mb-8 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">{b.eyebrow}</span>
+                  <span className="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">{b.eyebrow}</span>
                 )}
-                <H className="mb-8 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 md:text-6xl lg:text-7xl">{heading}</H>
-                {b.subheading && <p className="mx-auto mb-12 max-w-3xl text-xl font-medium leading-relaxed text-slate-600 md:text-2xl">{b.subheading}</p>}
+                <H className="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">{heading}</H>
+                {b.subheading && <p className="mx-auto mb-8 max-w-3xl text-lg font-medium leading-relaxed text-slate-600 md:text-xl">{b.subheading}</p>}
                 {buttons}
-                <CmsImage media={b.image} className="mx-auto mt-14 h-auto w-full rounded-2xl border border-slate-200 shadow-2xl" priority={index === 0} />
+                <CmsImage media={b.image} className="mx-auto mt-10 h-auto w-full rounded-2xl border border-slate-200 shadow-2xl" priority={index === 0} />
                 {stats}
               </div>
             </Container>
@@ -172,12 +175,12 @@ function renderBlock(block: Block, index: number) {
         )
       }
       return (
-        <Section key={key} id={anchor} className={`${dark ? 'bg-slate-900 text-white' : 'bg-slate-50'} ${dark && index === 0 ? 'pt-36 pb-20 md:pt-44 lg:pt-52 lg:pb-28' : top}`}>
+        <Section key={key} id={anchor} className={`${dark ? 'bg-slate-900 text-white' : 'bg-slate-50'} ${dark && index === 0 ? 'pt-36 pb-20 md:pt-44 lg:pt-52 lg:pb-28' : top} pb-10 md:pb-12`}>
           <Container>
-            <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+            <div className={hasImage ? 'grid gap-12 lg:grid-cols-2 lg:items-center' : 'max-w-4xl'}>
               <div>
                 {b.eyebrow && (
-                  <span className="mb-6 inline-block rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">{b.eyebrow}</span>
+                  <span className={`mb-6 inline-block rounded-full px-4 py-2 text-sm font-semibold ${dark ? 'border border-primary/30 bg-primary/20 text-white' : 'bg-primary/10 text-primary'}`}>{b.eyebrow}</span>
                 )}
                 <H className={`mb-6 text-4xl font-bold md:text-5xl ${dark ? 'text-white' : 'text-slate-900'}`}>{heading}</H>
                 {b.subheading && <p className={`mb-8 text-lg md:text-xl ${dark ? 'text-slate-300' : 'text-slate-600'}`}>{b.subheading}</p>}
@@ -445,13 +448,12 @@ function renderBlock(block: Block, index: number) {
     }
     case 'cta': {
       const b = block as Block & { heading: string; body?: string; button?: LinkValue; theme?: 'dark' | 'blue' }
-      const blue = b.theme === 'blue'
       return (
-        <Section key={key} id={anchor} className={`${blue ? 'bg-blue-600' : 'bg-slate-900'} text-white ${top}`}>
+        <Section key={key} id={anchor} className={`bg-primary text-white ${top}`}>
           <Container className="max-w-3xl text-center">
             <h2 className="mb-4 text-3xl font-bold md:text-4xl">{b.heading}</h2>
-            {b.body && <p className={`mb-8 text-lg ${blue ? 'text-blue-100' : 'text-slate-300'}`}>{b.body}</p>}
-            <CmsLink link={b.button} className={blue ? 'bg-white text-blue-600 hover:bg-blue-50' : undefined} />
+            {b.body && <p className="mb-8 text-lg text-white/85">{b.body}</p>}
+            <CmsLink link={b.button} className="bg-white text-primary hover:bg-slate-50" />
           </Container>
         </Section>
       )

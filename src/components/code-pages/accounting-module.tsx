@@ -11,7 +11,7 @@ const Page = () => {
     return (
         <div className="min-h-screen bg-white font-sans text-slate-800">
             {/* Hero Section */}
-            <CmsSection id="s1"><section className="relative overflow-hidden bg-slate-50 pt-32 pb-20 lg:pt-48 lg:pb-32">
+            <CmsSection id="s1"><section className="relative overflow-hidden bg-slate-50 pt-32 pb-16 lg:pt-48 lg:pb-20">
                 <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -90,7 +90,7 @@ const Page = () => {
             </section></CmsSection>
 
             {/* Foundation Section */}
-            <CmsSection id="s2"><section className="py-20 bg-white">
+            <CmsSection id="s2"><section className="pt-10 pb-20 md:pt-14 bg-white">
                 <div className="container mx-auto px-4">
                     <motion.div
                         initial={{ opacity: 0, y: 20 }}
@@ -224,23 +224,23 @@ const Page = () => {
                                 {/* Orbiting Items */}
                                 <div className="absolute -top-6 left-1/2 -translate-x-1/2 bg-white p-3 rounded-full shadow-md border border-slate-100 flex flex-col items-center w-24">
                                     <DollarSign className="w-6 h-6 text-blue-600 mb-1" />
-                                    <span className="text-[10px] font-bold text-center leading-tight">{__t("s3.5", "Procurement")}</span>
+                                    <span className="text-xs font-bold text-center leading-tight">{__t("s3.5", "Procurement")}</span>
                                 </div>
                                 <div className="absolute top-1/4 -right-10 bg-white p-3 rounded-full shadow-md border border-slate-100 flex flex-col items-center w-24">
                                     <Settings className="w-6 h-6 text-blue-600 mb-1" />
-                                    <span className="text-[10px] font-bold text-center leading-tight">{__t("s3.6", "Asset Creation")}</span>
+                                    <span className="text-xs font-bold text-center leading-tight">{__t("s3.6", "Asset Creation")}</span>
                                 </div>
                                 <div className="absolute bottom-1/4 -right-10 bg-white p-3 rounded-full shadow-md border border-slate-100 flex flex-col items-center w-24">
                                     <TrendingUp className="w-6 h-6 text-blue-600 mb-1" />
-                                    <span className="text-[10px] font-bold text-center leading-tight">{__t("s3.7", "Depreciation")}</span>
+                                    <span className="text-xs font-bold text-center leading-tight">{__t("s3.7", "Depreciation")}</span>
                                 </div>
                                 <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-white p-3 rounded-full shadow-md border border-slate-100 flex flex-col items-center w-24">
                                     <FileText className="w-6 h-6 text-blue-600 mb-1" />
-                                    <span className="text-[10px] font-bold text-center leading-tight">{__t("s3.8", "General Ledger")}</span>
+                                    <span className="text-xs font-bold text-center leading-tight">{__t("s3.8", "General Ledger")}</span>
                                 </div>
                                 <div className="absolute bottom-1/4 -left-10 bg-white p-3 rounded-full shadow-md border border-slate-100 flex flex-col items-center w-24">
                                     <Layers className="w-6 h-6 text-blue-600 mb-1" />
-                                    <span className="text-[10px] font-bold text-center leading-tight">{__t("s3.9", "Reporting")}</span>
+                                    <span className="text-xs font-bold text-center leading-tight">{__t("s3.9", "Reporting")}</span>
                                 </div>
 
                             </div>
@@ -879,13 +879,13 @@ const Page = () => {
             </section></CmsSection>
 
             {/* Final CTA */}
-            <CmsSection id="s11"><section className="py-24 bg-blue-600 text-white">
+            <CmsSection id="s11"><section className="py-24 bg-primary text-white">
                 <div className="container mx-auto px-4 text-center">
                     <h2 className="text-3xl lg:text-4xl font-bold mb-6">{__t("s11.1", "Ready to Streamline Your Finances?")}</h2>
-                    <p className="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">{__t("s11.2", "Get a unified view of your assets and accounting with ERPNext.")}</p>
+                    <p className="text-xl text-white/85 mb-10 max-w-2xl mx-auto">{__t("s11.2", "Get a unified view of your assets and accounting with ERPNext.")}</p>
                     <Link
                         href={__u("s11.3", "/#contact")}
-                        className="inline-flex items-center justify-center px-10 py-4 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-colors text-lg"
+                        className="inline-flex items-center justify-center px-10 py-4 bg-white text-primary font-bold rounded-lg hover:bg-slate-50 transition-colors text-lg"
                     >{__t("s11.4", "Book a Free Consultation")}</Link>
                 </div>
             </section></CmsSection>

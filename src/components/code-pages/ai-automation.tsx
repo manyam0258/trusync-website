@@ -36,8 +36,8 @@ export default function AIAutomationPage() {
                 <div className="container mx-auto px-4">
                     {/* Hero Introduction */}
                     <div className="mb-16 text-center">
-                        <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-slate-900">{__t("s1.1", "Generative AI & LLM Solutions")}</h1>
-                        <p className="text-xl lg:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed">{__t("s1.2", "Turn AI Possibilities into Real Business Results")}</p>
+                        
+                        
                         <p className="text-slate-600 leading-relaxed mb-6">{__t("s1.3", "Generative AI is transforming the way businesses work—from automating repetitive tasks and processing documents to creating intelligent assistants and accelerating decision-making. We help organizations move beyond AI experimentation and implement practical, secure and scalable Generative AI and Large Language Model (LLM) solutions that deliver measurable business value.")}</p>
                         <p className="text-slate-600 leading-relaxed mb-8">{__t("s1.4", "Whether you are exploring your first AI use case or looking to scale an existing AI initiative, we work with you from strategy and use-case identification to development, integration and deployment.")}</p>
                     </div>

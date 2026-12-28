@@ -47,7 +47,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <Section className="bg-white pt-32 md:pt-36">
       <Container>
         <header className="mb-10 max-w-3xl">
-          <h1 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">{category.title}</h1>
+          <h1 className="mb-4 text-4xl font-bold tracking-tight leading-tight text-slate-900 md:text-5xl">{category.title}</h1>
           {category.description && <p className="text-lg text-slate-600">{category.description}</p>}
         </header>
         <SearchForm />

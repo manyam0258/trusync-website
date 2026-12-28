@@ -52,7 +52,7 @@ export default async function TagPage(props: Props) {
       <Container>
         <header className="mb-8 max-w-3xl">
           <p className="mb-2 text-sm font-semibold text-slate-600">Tag</p>
-          <h1 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">{name}</h1>
+          <h1 className="mb-4 text-4xl font-bold tracking-tight leading-tight text-slate-900 md:text-5xl">{name}</h1>
           <p className="text-lg text-slate-600">{totalDocs === 1 ? '1 post' : `${totalDocs} posts`}</p>
         </header>
         <SearchForm />
