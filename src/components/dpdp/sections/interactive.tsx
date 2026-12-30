@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
+import { useId, useState, type KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight, Check, CircleCheck, CircleX } from 'lucide-react'
 
 import { card, DpIcon, hasLink, IconTile, MockWindow, num, SectionHead, Shell, StatusPill, TONE, toneOf } from './ui'
@@ -9,31 +9,50 @@ import { card, DpIcon, hasLink, IconTile, MockWindow, num, SectionHead, Shell, S
 type Lnk = { label?: string | null; url?: string | null }
 const arr = <T,>(v: T[] | null | undefined): T[] => (Array.isArray(v) ? v : [])
 
+/** Arrow/Home/End navigation for tab lists: moves focus to and activates the target tab. */
+const tabKeys = (e: KeyboardEvent<HTMLElement>) => {
+  if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(e.key)) return
+  const tabs = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')]
+  if (!tabs.length) return
+  e.preventDefault()
+  const i = Math.max(0, tabs.indexOf(document.activeElement as HTMLElement))
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1
+    : (i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length
+  tabs[next]?.focus()
+  tabs[next]?.click()
+}
+
 // ---------- data flow tabs ----------
 type Flow = { id?: string; label: string; icon?: string; steps?: { id?: string; icon?: string; label: string; value: string }[] }
 export function DpFlowSection({ block: b }: { block: { eyebrow?: string; heading?: string; intro?: string; tabs?: Flow[]; note?: string } }) {
   const tabs = arr(b.tabs)
+  const uid = useId()
   const [active, setActive] = useState(0)
   const tab = tabs[active]
   return (
     <Shell theme="white">
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} />
       <div className="rounded-3xl border border-[var(--dp-line)] bg-[var(--dp-soft)] p-4 md:p-6">
-        <div role="tablist" aria-label={b.heading ?? 'Data flows'} className="mb-6 flex flex-wrap gap-2">
+        <div role="tablist" aria-label={b.heading ?? 'Data flows'} onKeyDown={tabKeys} className="mb-6 flex flex-wrap gap-2">
           {tabs.map((t, i) => (
-            <button key={t.id ?? i} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
+            <button key={t.id ?? i} id={`${uid}-tab-${i}`} role="tab" aria-selected={i === active} aria-controls={`${uid}-panel`} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}
               className={`flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors ${i === active ? 'bg-[var(--dp-navy)] text-white' : 'bg-white text-slate-600 ring-1 ring-[var(--dp-line)] hover:text-[#008DAA]'}`}>
               <DpIcon name={t.icon} className="h-4 w-4" />{t.label}
             </button>
           ))}
         </div>
         {tab && (
-          <div role="tabpanel" className="grid gap-3 md:grid-cols-4">
+          <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${active}`} tabIndex={0} className="grid gap-3 md:grid-cols-4">
             {arr(tab.steps).map((s, i, all) => (
               <div key={s.id ?? i} className="relative">
                 <div className={`${card} h-full p-5 ${i === all.length - 1 ? 'ring-2 ring-[#008DAA]/30' : ''}`}>
+<<<<<<< Updated upstream
                   <div className="mb-4 flex items-center justify-between"><IconTile name={s.icon} tone="violet" size="sm" /><span className="font-mono text-xs text-slate-500">{num(i)}</span></div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{s.label}</p>
+=======
+                  <div className="mb-4 flex items-center justify-between"><IconTile name={s.icon} tone="violet" size="sm" /><span className="font-mono text-[11px] text-slate-500">{num(i)}</span></div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">{s.label}</p>
+>>>>>>> Stashed changes
                   <p className="mt-1.5 font-semibold text-[var(--dp-ink)]">{s.value}</p>
                 </div>
                 {i < all.length - 1 && <span className="absolute -right-3 top-1/2 z-10 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-[#008DAA] text-white shadow md:flex"><ArrowRight className="h-3.5 w-3.5" /></span>}
@@ -78,8 +97,8 @@ export function DpStepperSection({ block: b }: { block: { eyebrow?: string; head
         <div className="flex flex-col justify-between gap-6 border-t border-[var(--dp-line)] bg-[var(--dp-soft)] p-7 md:border-l md:border-t-0">
           <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-600">Output</p><p className="mt-2 font-semibold text-[var(--dp-ink)]">{s.output}</p></div>
           <div className="flex gap-2">
-            <button aria-label="Previous stage" disabled={active === 0} onClick={() => setActive(active - 1)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-white ring-1 ring-[var(--dp-line)] disabled:opacity-40"><ArrowLeft className="h-4 w-4" /></button>
-            <button aria-label="Next stage" disabled={active === stages.length - 1} onClick={() => setActive(active + 1)} className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#008DAA] text-white disabled:opacity-40"><ArrowRight className="h-4 w-4" /></button>
+            <button aria-label="Previous stage" disabled={active === 0} onClick={() => setActive(active - 1)} className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-[var(--dp-line)] disabled:opacity-40"><ArrowLeft className="h-4 w-4" /></button>
+            <button aria-label="Next stage" disabled={active === stages.length - 1} onClick={() => setActive(active + 1)} className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#008DAA] text-white disabled:opacity-40"><ArrowRight className="h-4 w-4" /></button>
           </div>
         </div>
       </div>
@@ -91,6 +110,7 @@ export function DpStepperSection({ block: b }: { block: { eyebrow?: string; head
 type UseCase = { id?: string; icon?: string; title: string; scenario?: string; approach?: string; panelTitle?: string; panelRows?: { id?: string; label: string; status?: string }[] }
 export function DpUseCasesSection({ block: b }: { block: { eyebrow?: string; heading?: string; intro?: string; items?: UseCase[] } }) {
   const items = arr(b.items)
+  const uid = useId()
   const [active, setActive] = useState(0)
   const u = items[active]
   if (!u) return null
@@ -98,23 +118,31 @@ export function DpUseCasesSection({ block: b }: { block: { eyebrow?: string; hea
     <Shell theme="soft">
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} />
       <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-        <div role="tablist" aria-orientation="vertical" className="space-y-2.5">
+        <div role="tablist" aria-orientation="vertical" onKeyDown={tabKeys} className="space-y-2.5">
           {items.map((it, i) => (
-            <button key={it.id ?? i} role="tab" aria-selected={i === active} onClick={() => setActive(i)}
+            <button key={it.id ?? i} id={`${uid}-tab-${i}`} role="tab" aria-selected={i === active} aria-controls={`${uid}-panel`} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)}
               className={`flex w-full items-center gap-3 rounded-2xl border bg-white px-4 py-4 text-left transition-all ${i === active ? 'border-[#008DAA]/40 shadow-md shadow-[#008DAA]/10' : 'border-[var(--dp-line)] hover:border-[#008DAA]/30'}`}>
               <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${i === active ? 'bg-[#008DAA] text-white' : 'bg-[#E6F6F9] text-[#008DAA]'}`}><DpIcon name={it.icon} className="h-4 w-4" /></span>
               <span className={`flex-1 font-medium ${i === active ? 'text-[var(--dp-ink)]' : 'text-slate-600'}`}>{it.title}</span>
+<<<<<<< Updated upstream
               <span className="font-mono text-xs text-slate-500">{num(i)}</span>
+=======
+              <span className="font-mono text-[11px] text-slate-500">{num(i)}</span>
+>>>>>>> Stashed changes
             </button>
           ))}
         </div>
-        <div role="tabpanel" className="grid overflow-hidden rounded-3xl bg-[var(--dp-navy)] text-white shadow-2xl md:grid-cols-[1.1fr_1fr]">
+        <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${active}`} tabIndex={0} className="grid overflow-hidden rounded-3xl bg-[var(--dp-navy)] text-white shadow-2xl md:grid-cols-[1.1fr_1fr]">
           <div className="p-7">
             <p className="font-mono text-xs text-[#5EEAD4]">{num(active)} / {num(items.length - 1)}</p>
             <h3 className="mt-3 text-2xl font-bold">{u.title}</h3>
             {u.scenario && (
               <div className="mt-6 flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white/10"><DpIcon name="User" className="h-3.5 w-3.5" /></span>
+<<<<<<< Updated upstream
                 <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">Scenario</p><p className="mt-1 text-sm leading-relaxed text-slate-200">{u.scenario}</p></div></div>
+=======
+                <div><p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">Scenario</p><p className="mt-1 text-sm leading-relaxed text-slate-200">{u.scenario}</p></div></div>
+>>>>>>> Stashed changes
             )}
             {u.approach && (
               <div className="mt-5 flex gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#008DAA]"><DpIcon name="ShieldCheck" className="h-3.5 w-3.5" /></span>
@@ -148,7 +176,7 @@ export function DpChecklistSection({ block: b }: { block: { eyebrow?: string; he
         <div className="max-w-2xl"><SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} /></div>
         <div className={`${card} w-full max-w-xs p-5`} aria-live="polite">
           <div className="flex items-baseline justify-between"><span className="text-sm text-slate-500">Your progress</span><span className="font-mono text-lg font-bold text-[var(--dp-ink)]">{count}/{total}</span></div>
-          <div className="mt-3 h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-gradient-to-r from-[#008DAA] to-[#0EA5C6] transition-all" style={{ width: `${total ? (count / total) * 100 : 0}%` }} /></div>
+          <div className="mt-3 h-2 rounded-full bg-slate-100" role="progressbar" aria-label="Checklist progress" aria-valuemin={0} aria-valuemax={total} aria-valuenow={count}><div className="h-2 rounded-full bg-gradient-to-r from-[var(--primary)] to-[#0EA5C6] transition-all motion-reduce:transition-none" style={{ width: `${total ? (count / total) * 100 : 0}%` }} /></div>
         </div>
       </div>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -161,16 +189,16 @@ export function DpChecklistSection({ block: b }: { block: { eyebrow?: string; he
               <div className="mb-4 flex items-center gap-3 border-b border-[var(--dp-line)] pb-3">
                 <IconTile name={g.icon} tone={toneOf(null, gi)} size="sm" />
                 <p className="flex-1 font-semibold text-[var(--dp-ink)]">{g.title}</p>
-                <span className="font-mono text-xs text-slate-400">{groupDone}/{items.length}</span>
+                <span className="font-mono text-xs text-slate-500">{groupDone}/{items.length}</span>
               </div>
               <ul className="space-y-3">
                 {items.map((it, ii) => {
                   const key = `${gi}-${ii}`
                   return (
                     <li key={it.id ?? ii}>
-                      <label className="flex cursor-pointer gap-3 text-sm leading-snug text-slate-600">
-                        <input type="checkbox" className="mt-0.5 h-4 w-4 shrink-0 accent-[#008DAA]" checked={!!done[key]} onChange={(e) => setDone({ ...done, [key]: e.target.checked })} />
-                        <span className={done[key] ? 'text-slate-400 line-through' : ''}>{it.text}</span>
+                      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm leading-snug text-slate-600">
+                        <input type="checkbox" className="h-4 w-4 shrink-0 accent-[#008DAA]" checked={!!done[key]} onChange={(e) => setDone({ ...done, [key]: e.target.checked })} />
+                        <span className={done[key] ? 'text-slate-500 line-through' : ''}>{it.text}</span>
                       </label>
                     </li>
                   )
@@ -188,6 +216,7 @@ export function DpChecklistSection({ block: b }: { block: { eyebrow?: string; he
 // ---------- FAQ pager ----------
 export function DpFaqSection({ block: b }: { block: { eyebrow?: string; heading?: string; intro?: string; items?: { id?: string; question: string; answer: string }[]; link?: Lnk } }) {
   const items = arr(b.items)
+  const uid = useId()
   const [active, setActive] = useState(0)
   const q = items[active]
   if (!q) return null
@@ -198,10 +227,10 @@ export function DpFaqSection({ block: b }: { block: { eyebrow?: string; heading?
       <SectionHead eyebrow={b.eyebrow ?? 'FAQ'} heading={b.heading} intro={b.intro} />
       <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
         <div className={`${card} p-2`}>
-          <ul role="tablist" aria-orientation="vertical">
+          <ul role="tablist" aria-orientation="vertical" onKeyDown={tabKeys}>
             {items.map((it, i) => (
               <li key={it.id ?? i}>
-                <button role="tab" aria-selected={i === active} onClick={() => setActive(i)} className={`flex w-full gap-3 rounded-xl px-4 py-3.5 text-left text-sm transition-colors ${i === active ? 'bg-[#E6F6F9] font-medium text-[var(--dp-ink)]' : 'text-slate-600 hover:bg-slate-50'}`}>
+                <button id={`${uid}-tab-${i}`} role="tab" aria-selected={i === active} aria-controls={`${uid}-panel`} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)} className={`flex min-h-11 w-full gap-3 rounded-xl px-4 py-3.5 text-left text-sm transition-colors ${i === active ? 'bg-[#E6F6F9] font-medium text-[var(--dp-ink)]' : 'text-slate-600 hover:bg-slate-50'}`}>
                   <span className="font-mono text-xs text-[#008DAA]">{num(i)}</span>{it.question}
                 </button>
               </li>
@@ -209,16 +238,16 @@ export function DpFaqSection({ block: b }: { block: { eyebrow?: string; heading?
           </ul>
           {hasLink(b.link) && <Link href={b.link.url} className="m-3 inline-flex items-center gap-1 text-sm font-semibold text-[#008DAA] hover:underline">{b.link.label}<ArrowRight className="h-4 w-4" /></Link>}
         </div>
-        <div className={`${card} flex flex-col justify-between p-7 shadow-xl shadow-slate-200/50 lg:sticky lg:top-28 lg:self-start`} role="tabpanel" aria-live="polite">
+        <div className={`${card} flex flex-col justify-between p-7 shadow-xl shadow-slate-200/50 lg:sticky lg:top-36 lg:self-start`} role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${active}`} tabIndex={0} aria-live="polite">
           <div>
             <p className="font-mono text-sm text-[#008DAA]">{num(active)}</p>
             <h3 className="mt-3 text-2xl font-bold leading-snug text-[var(--dp-ink)]">{q.question}</h3>
             <p className="mt-4 whitespace-pre-line leading-relaxed text-slate-600">{q.answer}</p>
           </div>
           <div className="mt-8 flex items-center justify-between border-t border-[var(--dp-line)] pt-5">
-            <button onClick={() => setActive(Math.max(0, active - 1))} disabled={active === 0} className="flex items-center gap-1 text-sm text-slate-500 disabled:opacity-40"><ArrowLeft className="h-4 w-4" />Previous</button>
-            <span className="font-mono text-xs text-slate-400">{active + 1} / {items.length}</span>
-            <button onClick={() => setActive(Math.min(items.length - 1, active + 1))} disabled={active === items.length - 1} className="flex items-center gap-1 text-sm font-semibold text-[#008DAA] disabled:opacity-40">Next<ArrowRight className="h-4 w-4" /></button>
+            <button onClick={() => setActive(Math.max(0, active - 1))} disabled={active === 0} className="flex min-h-11 items-center gap-1 px-2 text-sm text-slate-500 disabled:opacity-40"><ArrowLeft className="h-4 w-4" />Previous</button>
+            <span className="font-mono text-xs text-slate-500">{active + 1} / {items.length}</span>
+            <button onClick={() => setActive(Math.min(items.length - 1, active + 1))} disabled={active === items.length - 1} className="flex min-h-11 items-center gap-1 px-2 text-sm font-semibold text-[#007A94] disabled:opacity-40">Next<ArrowRight className="h-4 w-4" /></button>
           </div>
         </div>
       </div>
@@ -230,6 +259,7 @@ export function DpFaqSection({ block: b }: { block: { eyebrow?: string; heading?
 type ShowTab = { id?: string; icon?: string; title: string; subtitle?: string; panelHeading?: string; text?: string; chips?: { label: string }[]; visual?: string; visualTitle?: string; data?: { id?: string; label: string; value?: number; status?: string }[]; link?: Lnk }
 export function DpShowcaseSection({ block: b }: { block: { eyebrow?: string; heading?: string; intro?: string; tabs?: ShowTab[] } }) {
   const tabs = arr(b.tabs)
+  const uid = useId()
   const [active, setActive] = useState(0)
   const t = tabs[active]
   if (!t) return null
@@ -239,15 +269,19 @@ export function DpShowcaseSection({ block: b }: { block: { eyebrow?: string; hea
     <Shell theme="white">
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} center />
       <div className="grid gap-6 lg:grid-cols-[300px_1fr] [&>*]:min-w-0">
-        <div role="tablist" aria-orientation="vertical" className="space-y-1 lg:border-r lg:border-[var(--dp-line)] lg:pr-4">
+        <div role="tablist" aria-orientation="vertical" onKeyDown={tabKeys} className="space-y-1 lg:border-r lg:border-[var(--dp-line)] lg:pr-4">
           {tabs.map((x, i) => (
-            <button key={x.id ?? i} role="tab" aria-selected={i === active} onClick={() => setActive(i)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${i === active ? 'bg-[#E6F6F9] ring-1 ring-[#008DAA]/25' : 'hover:bg-slate-50'}`}>
+            <button key={x.id ?? i} id={`${uid}-tab-${i}`} role="tab" aria-selected={i === active} aria-controls={`${uid}-panel`} tabIndex={i === active ? 0 : -1} onClick={() => setActive(i)} className={`flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${i === active ? 'bg-[#E6F6F9] ring-1 ring-[#008DAA]/25' : 'hover:bg-slate-50'}`}>
               <IconTile name={x.icon} tone={i === active ? 'teal' : 'sky'} size="sm" />
+<<<<<<< Updated upstream
               <span><span className="block text-sm font-semibold text-[var(--dp-ink)]">{x.title}</span>{x.subtitle && <span className="block text-xs uppercase tracking-wide text-slate-400">{x.subtitle}</span>}</span>
+=======
+              <span><span className="block text-sm font-semibold text-[var(--dp-ink)]">{x.title}</span>{x.subtitle && <span className="block text-[11px] uppercase tracking-wide text-slate-500">{x.subtitle}</span>}</span>
+>>>>>>> Stashed changes
             </button>
           ))}
         </div>
-        <div role="tabpanel" aria-live="polite">
+        <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${active}`} tabIndex={0} aria-live="polite">
           <h3 className="text-2xl font-bold text-[var(--dp-ink)]">{t.panelHeading ?? t.title}</h3>
           {t.text && <p className="mt-3 max-w-3xl leading-relaxed text-slate-600">{t.text}</p>}
           {arr(t.chips).length > 0 && <ul className="mt-5 flex flex-wrap gap-2">{arr(t.chips).map((c, i) => <li key={i} className="flex items-center gap-1.5 rounded-full border border-[var(--dp-line)] px-3 py-1.5 text-sm text-slate-700"><Check className="h-3.5 w-3.5 text-emerald-600" />{c.label}</li>)}</ul>}
@@ -289,12 +323,12 @@ export function DpToggleSection({ block: b }: { block: { eyebrow?: string; headi
     <Shell theme="soft">
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} center />
       <div className="mb-8 flex justify-center">
-        <div role="tablist" className="inline-flex rounded-full bg-white p-1 ring-1 ring-[var(--dp-line)]">
-          <button role="tab" aria-selected={!on} onClick={() => setOn(false)} className={`rounded-full px-5 py-2 text-sm font-semibold ${!on ? 'bg-[var(--dp-navy)] text-white' : 'text-slate-500'}`}>{b.offLabel ?? 'Without'}</button>
-          <button role="tab" aria-selected={on} onClick={() => setOn(true)} className={`rounded-full px-5 py-2 text-sm font-semibold ${on ? 'bg-[var(--dp-navy)] text-white' : 'text-slate-500'}`}>{b.onLabel ?? 'With'}</button>
+        <div role="group" aria-label="Compare with and without Sentinel DPDP" className="inline-flex rounded-full bg-white p-1 ring-1 ring-[var(--dp-line)]">
+          <button type="button" aria-pressed={!on} onClick={() => setOn(false)} className={`min-h-11 rounded-full px-5 py-2 text-sm font-semibold ${!on ? 'bg-[var(--dp-navy)] text-white' : 'text-slate-500'}`}>{b.offLabel ?? 'Without'}</button>
+          <button type="button" aria-pressed={on} onClick={() => setOn(true)} className={`min-h-11 rounded-full px-5 py-2 text-sm font-semibold ${on ? 'bg-[var(--dp-navy)] text-white' : 'text-slate-500'}`}>{b.onLabel ?? 'With'}</button>
         </div>
       </div>
-      <ul className="mx-auto max-w-2xl space-y-3" role="tabpanel" aria-live="polite">
+      <ul className="mx-auto max-w-2xl space-y-3" aria-live="polite">
         {list.map((x, i) => (
           <li key={x.id ?? i} className={`flex gap-4 rounded-2xl p-5 ${on ? 'bg-[var(--dp-navy)] text-white' : 'border border-rose-100 bg-white'}`}>
             {on ? <CircleCheck className="h-6 w-6 shrink-0 text-emerald-400" /> : <CircleX className="h-6 w-6 shrink-0 text-rose-500" />}

@@ -94,7 +94,7 @@ export function ERPNextSection() {
                             whileInView={{ opacity: 1, y: 0, scale: 1 }}
                             viewport={{ once: true }}
                             transition={{ delay: 0.5, duration: 0.5 }}
-                            className="absolute -bottom-10 -right-4 md:-right-10 w-72 bg-white rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-200 p-5"
+                            className="absolute -bottom-6 right-2 md:-bottom-10 md:-right-10 w-72 max-w-[calc(100%-1rem)] bg-white rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-slate-200 p-5"
                         >
                             <div className="flex items-center justify-between mb-4">
                                 <h5 className="font-bold text-slate-800">{__t("erpnex-s1.27", "Asset Card")}</h5>

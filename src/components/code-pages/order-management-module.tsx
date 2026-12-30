@@ -1969,7 +1969,11 @@ const Page = () => {
                         viewport={{ once: true }}
                         className="mb-16"
                     >
+<<<<<<< Updated upstream
                         <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s22.1", "\"The Frictionless Journey\" in ERPNext Blue")}{" "}<span className="text-blue-600">{__t("s22.2", "(#2563EB)")}</span>
+=======
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 text-slate-900">{__t("s22.1", "The Frictionless Journey")}
+>>>>>>> Stashed changes
                         </h2>
                         <p className="text-lg text-slate-600">{__t("s22.3", "Your roadmap to sales velocity in ERPNext.")}</p>
                     </motion.div>

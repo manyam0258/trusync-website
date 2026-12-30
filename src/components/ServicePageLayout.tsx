@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { ArrowRight, CheckCircle, AlertTriangle, Server, Code, Database } from 'lucide-react';
 
 interface Feature {
@@ -27,6 +28,7 @@ interface ServicePageLayoutProps {
 }
 
 const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
+    heroImage,
     title,
     subtitle,
     painPoints,
@@ -60,7 +62,11 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                             </Link>
                             <Link
                                 href="#features"
+<<<<<<< Updated upstream
                                 className="inline-flex min-h-11 items-center justify-center px-8 py-3 bg-white hover:bg-slate-50 text-slate-900 font-semibold rounded-lg border border-slate-300 transition-colors"
+=======
+                                className="inline-flex min-h-11 items-center justify-center px-8 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold rounded-lg border border-white/30 transition-colors"
+>>>>>>> Stashed changes
                             >
                                 Explore Solutions
                             </Link>
@@ -72,10 +78,24 @@ const ServicePageLayout: React.FC<ServicePageLayoutProps> = ({
                         transition={{ duration: 0.6, delay: 0.2 }}
                         className="hidden lg:block relative"
                     >
+<<<<<<< Updated upstream
                         <div className="w-full h-96 bg-gradient-to-tr from-blue-600/10 to-purple-600/10 rounded-2xl border border-slate-200 relative overflow-hidden flex items-center justify-center">
                             <div className="text-center p-8">
                                 <span className="text-6xl font-black text-slate-900/5 tracking-widest uppercase">TruSync</span>
                             </div>
+=======
+                        <div className="w-full h-96 bg-gradient-to-tr from-blue-600/20 to-purple-600/20 rounded-2xl border border-white/10 backdrop-blur-sm relative overflow-hidden flex items-center justify-center">
+                            {heroImage ? (
+                                <Image src={heroImage} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                            ) : (
+                                <>
+                                    <div className="absolute inset-0 bg-grid-white/[0.1] bg-[length:20px_20px]" aria-hidden />
+                                    <div className="text-center p-8">
+                                        <span className="text-6xl font-black text-white/5 tracking-widest uppercase">TruSync</span>
+                                    </div>
+                                </>
+                            )}
+>>>>>>> Stashed changes
                         </div>
                     </motion.div>
                 </div>

@@ -23,7 +23,11 @@ export function Hero() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6 }}
                     >
+<<<<<<< Updated upstream
                         <span className="inline-flex items-center gap-2 px-4 py-2 mb-6 text-sm font-semibold text-primary bg-primary/10 rounded-full border border-primary/20">
+=======
+                        <span className="inline-flex items-center gap-2 px-4 py-2 mb-8 text-sm font-semibold text-primary bg-primary/10 rounded-full border border-primary/20">
+>>>>>>> Stashed changes
                             <Sparkles className="h-4 w-4 shrink-0" aria-hidden /> Your trusted ERPNext partner in Hyderabad
                         </span>
                     </motion.div>
@@ -32,7 +36,11 @@ export function Hero() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
+<<<<<<< Updated upstream
                         className="text-balance text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-tight"
+=======
+                        className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-900 mb-8 leading-tight text-balance"
+>>>>>>> Stashed changes
                     >
                         The Leading{" "}
                         <span className="bg-gradient-to-r from-primary to-blue-600 bg-clip-text text-transparent">

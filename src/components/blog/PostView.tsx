@@ -158,7 +158,7 @@ export async function PostView({ slug, preview }: { slug: string; preview: boole
               <div className="space-y-4">
                 {faq.map((item, i) => (
                   <details key={item.id ?? i} className="rounded-xl border border-slate-200 p-5">
-                    <summary className="cursor-pointer text-lg font-semibold text-slate-900">{item.question}</summary>
+                    <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold text-slate-900">{item.question}</summary>
                     <p className="mt-3 text-slate-600">{item.answer}</p>
                   </details>
                 ))}

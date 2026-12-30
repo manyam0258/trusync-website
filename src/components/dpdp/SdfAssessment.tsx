@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { CheckCircle2, ShieldAlert, ShieldCheck } from "lucide-react";
+import { Check, CheckCircle2, ShieldAlert, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/Button";
 
@@ -86,7 +86,7 @@ const PREPARE = [
 
 export function SdfAssessment() {
   const [answers, setAnswers] = useState<Record<string, number[]>>({});
-  const answered = QUESTIONS.filter((q) => q.multi || answers[q.id]?.length).length;
+  const answered = QUESTIONS.filter((q) => answers[q.id]?.length).length;
   const complete = answered === QUESTIONS.length;
 
   const score = useMemo(
@@ -117,8 +117,16 @@ export function SdfAssessment() {
           <li key={q.id} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
             <p className="mb-1 text-sm font-semibold text-primary">Question {qi + 1} of {QUESTIONS.length}</p>
             <h2 className="text-lg font-semibold text-slate-900">{q.text}</h2>
-            {q.hint && <p className="mt-1 text-sm text-slate-500">{q.hint}</p>}
-            <div className="mt-4 grid gap-2 sm:grid-cols-2" role={q.multi ? "group" : "radiogroup"} aria-label={q.text}>
+            {q.hint && <p id={`hint-${q.id}`} className="mt-1 text-sm text-slate-500">{q.hint}</p>}
+            <div className="mt-4 grid gap-2 sm:grid-cols-2" role={q.multi ? "group" : "radiogroup"} aria-label={q.text} aria-describedby={q.hint ? `hint-${q.id}` : undefined}
+              onKeyDown={q.multi ? undefined : (e) => {
+                if (!['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) return
+                const btns = [...e.currentTarget.querySelectorAll<HTMLButtonElement>('button[role="radio"]')]
+                const idx = btns.findIndex((b) => b.getAttribute('aria-checked') === 'true')
+                const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1
+                const next = btns[(idx + dir + btns.length) % btns.length]
+                if (next) { e.preventDefault(); next.focus(); next.click() }
+              }}>
               {q.options.map((o, oi) => {
                 const selected = answers[q.id]?.includes(oi) ?? false;
                 return (
@@ -128,9 +136,10 @@ export function SdfAssessment() {
                     role={q.multi ? "checkbox" : "radio"}
                     aria-checked={selected}
                     onClick={() => choose(q, oi)}
-                    className={`rounded-xl border-2 px-4 py-3 text-left text-sm transition-colors ${selected ? "border-primary bg-primary/5 font-medium text-slate-900" : "border-slate-200 text-slate-600 hover:border-primary/40"}`}
+                    className={`inline-flex min-h-11 items-start gap-2 rounded-xl border-2 px-4 py-3 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${selected ? "border-primary bg-primary/10 font-medium text-slate-900" : "border-slate-200 text-slate-600 hover:border-primary/40"}`}
                   >
-                    {o.label}
+                    {selected && <Check size={16} className="mt-0.5 shrink-0 text-primary" aria-hidden />}
+                    <span>{o.label}</span>
                   </button>
                 );
               })}
@@ -139,17 +148,17 @@ export function SdfAssessment() {
         ))}
       </ol>
 
-      <aside className="lg:sticky lg:top-32 lg:self-start">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-live="polite">
+      <aside className="lg:sticky lg:top-36 lg:self-start">
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-semibold text-slate-900">Your result</h2>
           {!complete ? (
-            <p className="mt-2 text-sm text-slate-500">Answer all questions to see your result ({answered} of {QUESTIONS.length} done).</p>
+            <p className="mt-2 text-sm text-slate-500" aria-live="polite">Answer all questions to see your result ({answered} of {QUESTIONS.length} done).</p>
           ) : (
             <>
-              <div className={`mt-4 rounded-xl border p-4 ${result.tone}`}>
+              <div className={`mt-4 rounded-xl border p-4 ${result.tone}`} role="status">
                 <p className="flex items-center gap-2 font-semibold"><Icon size={18} /> {result.title}</p>
                 <p className="mt-1 text-sm">{result.text}</p>
-                <p className="mt-2 text-xs opacity-75">Score {score} of {MAX}</p>
+                <p className="mt-2 text-xs font-medium">Score {score} of {MAX}</p>
               </div>
               {level !== "low" && (
                 <div className="mt-5">
@@ -164,7 +173,7 @@ export function SdfAssessment() {
               <Button asChild className="mt-6 w-full"><Link href="/dpdp/book-demo">Talk to us about your result</Link></Button>
             </>
           )}
-          <p className="mt-5 text-xs text-slate-400">
+          <p className="mt-5 text-xs text-slate-600">
             This is an indicative self-check based on the factors in Section 10(1) of the DPDP Act. Only a Government notification makes an organisation a Significant Data Fiduciary. It is not legal advice.
           </p>
         </div>

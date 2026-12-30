@@ -28,7 +28,7 @@ function CmsLink({ link, variant, className }: { link?: LinkValue; variant?: 'de
   const url = safeHref(link?.url)
   if (!link?.label || !url) return null
   return (
-    <Button asChild size="lg" variant={variant} className={className}>
+    <Button asChild size="lg" variant={variant} className={`whitespace-normal text-center ${className ?? ''}`}>
       {isExternal(url) ? (
         <a href={url} rel="noopener noreferrer">{link.label}</a>
       ) : (
@@ -47,6 +47,7 @@ function CmsImage({ media, className, priority }: { media: unknown; className?: 
       alt={m.alt || ''}
       width={m.width || 1200}
       height={m.height || 800}
+      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 90vw, 1200px"
       className={className}
       priority={priority}
     />
@@ -164,8 +165,13 @@ function renderBlock(block: Block, index: number) {
                 {b.eyebrow && (
                   <span className="mb-6 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">{b.eyebrow}</span>
                 )}
+<<<<<<< Updated upstream
                 <H className="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">{heading}</H>
                 {b.subheading && <p className="mx-auto mb-8 max-w-3xl text-lg font-medium leading-relaxed text-slate-600 md:text-xl">{b.subheading}</p>}
+=======
+                <H className="mb-8 text-balance text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl xl:text-7xl">{heading}</H>
+                {b.subheading && <p className="mx-auto mb-12 max-w-3xl text-xl font-medium leading-relaxed text-slate-600 md:text-2xl">{b.subheading}</p>}
+>>>>>>> Stashed changes
                 {buttons}
                 <CmsImage media={b.image} className="mx-auto mt-10 h-auto w-full rounded-2xl border border-slate-200 shadow-2xl" priority={index === 0} />
                 {stats}
@@ -426,7 +432,7 @@ function renderBlock(block: Block, index: number) {
             <div className="space-y-4">
               {items.map((item, i) => (
                 <details key={item.id ?? i} className="rounded-xl border border-slate-200 bg-white p-5">
-                  <summary className="cursor-pointer text-lg font-semibold text-slate-900">{item.question}</summary>
+                  <summary className="flex min-h-11 cursor-pointer items-center text-lg font-semibold text-slate-900">{item.question}</summary>
                   <p className="mt-3 text-slate-600">{item.answer}</p>
                 </details>
               ))}

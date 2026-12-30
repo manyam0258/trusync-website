@@ -49,9 +49,9 @@ export function POSSection() {
                                 {/* Product Grid */}
                                 <div className="flex-1 p-6 bg-slate-50">
                                     <div className="flex gap-2 mb-4 overflow-x-auto pb-2 no-scrollbar">
-                                        <div className="px-4 py-1.5 bg-blue-600 text-white rounded-full text-xs font-bold shadow-sm cursor-pointer">{__t("possec-s1.4", "All Items")}</div>
-                                        <div className="px-4 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full text-xs font-medium hover:bg-slate-50 cursor-pointer">{__t("possec-s1.5", "Beverages")}</div>
-                                        <div className="px-4 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full text-xs font-medium hover:bg-slate-50 cursor-pointer">{__t("possec-s1.6", "Snacks")}</div>
+                                        <div className="px-4 py-1.5 bg-blue-600 text-white rounded-full text-xs font-bold shadow-sm">{__t("possec-s1.4", "All Items")}</div>
+                                        <div className="px-4 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full text-xs font-medium hover:bg-slate-50">{__t("possec-s1.5", "Beverages")}</div>
+                                        <div className="px-4 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full text-xs font-medium hover:bg-slate-50">{__t("possec-s1.6", "Snacks")}</div>
                                     </div>
                                     <div className="grid grid-cols-3 gap-3">
                                         <ProductCard name="Coffee" price="$3.00" color="bg-orange-100" icon="☕" />
@@ -171,7 +171,7 @@ function ProductCard({ name, price, color, icon }: any) {
     return (
         <motion.div
             whileHover={{ scale: 1.05, y: -2 }}
-            className="aspect-square bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center p-2 gap-1 hover:border-blue-300 transition-colors cursor-pointer group"
+            className="aspect-square bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col items-center justify-center p-2 gap-1 hover:border-blue-300 transition-colors group"
         >
             <div className={`w-10 h-10 ${color} rounded-full group-hover:scale-110 transition-transform flex items-center justify-center text-lg`}>
                 {icon}

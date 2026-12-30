@@ -59,6 +59,13 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
     const [mobileSubmenu, setMobileSubmenu] = React.useState<string | null>(null);
 
     React.useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setIsOpen(false); };
+        document.addEventListener("keydown", onKey);
+        return () => document.removeEventListener("keydown", onKey);
+    }, [isOpen]);
+
+    React.useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 10);
         };
@@ -93,7 +100,7 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                 <div key={item.name} className="relative group">
                                     <Link
                                         href={item.href}
-                                        className="flex items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary hover:text-primary/80 transition-colors focus:outline-none"
+                                        className="flex min-h-11 items-center gap-1 whitespace-nowrap text-sm font-semibold text-primary hover:text-primary/80 transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                     >
                                         {item.name}
                                         <ChevronDown size={16} />
@@ -110,7 +117,11 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                                             <Link
                                                                 key={link.href}
                                                                 href={link.href}
+<<<<<<< Updated upstream
                                                                 className="text-sm text-slate-600 hover:text-primary hover:bg-slate-50 px-4 py-2 rounded-md transition-colors"
+=======
+                                                                className="flex min-h-11 items-center text-sm text-slate-600 hover:text-primary hover:bg-slate-50 px-2 py-1.5 -mx-2 rounded-md transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+>>>>>>> Stashed changes
                                                             >
                                                                 {link.name}
                                                             </Link>
@@ -124,18 +135,20 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                             ) : item.children ? (
                                 <div key={item.name} className="relative group">
                                     <button
-                                        className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors focus:outline-none"
+                                        type="button"
+                                        aria-haspopup="true"
+                                        className="flex min-h-11 items-center gap-1 text-sm font-medium text-muted-foreground hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                     >
                                         {item.name}
                                         <ChevronDown size={16} />
                                     </button>
-                                    <div className="absolute top-full left-0 pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
+                                    <div className="absolute top-full left-0 pt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 transform translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0">
                                         <div className="bg-white rounded-lg shadow-lg border border-slate-100 p-2 flex flex-col gap-1">
                                             {item.children.map((child) => (
                                                 <Link
                                                     key={child.name}
                                                     href={child.href}
-                                                    className="text-sm text-slate-600 hover:text-primary hover:bg-slate-50 px-4 py-2 rounded-md transition-colors block"
+                                                    className="flex min-h-11 items-center text-sm text-slate-600 hover:text-primary hover:bg-slate-50 px-4 py-2 rounded-md transition-colors"
                                                 >
                                                     {child.name}
                                                 </Link>
@@ -147,7 +160,7 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                 <Link
                                     key={item.name}
                                     href={item.href}
-                                    className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+                                    className="flex min-h-11 items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                                 >
                                     {item.name}
                                 </Link>
@@ -160,7 +173,11 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
 
                     {/* Mobile Menu Toggle */}
                     <button
-                        className="lg:hidden p-2 text-foreground"
+                        type="button"
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-nav"
+                        className="lg:hidden flex min-h-11 min-w-11 items-center justify-center p-2 text-foreground rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         onClick={() => setIsOpen(!isOpen)}
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
@@ -172,6 +189,7 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        id="mobile-nav"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
@@ -183,7 +201,8 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                     <div key={item.name} className="flex flex-col">
                                         <button
                                             onClick={() => setMobileSubmenu(mobileSubmenu === item.name ? null : item.name)}
-                                            className="flex items-center justify-between text-sm font-semibold text-primary py-2"
+                                            aria-expanded={mobileSubmenu === item.name}
+                                            className="flex min-h-11 w-full items-center justify-between text-sm font-semibold text-primary py-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                         >
                                             {item.name}
                                             <ChevronDown size={16} className={cn("transition-transform", mobileSubmenu === item.name ? "rotate-180" : "")} />
@@ -215,7 +234,8 @@ export function Header({ logo }: { logo?: BrandImage | null }) {
                                     <div key={item.name} className="flex flex-col">
                                         <button
                                             onClick={() => setMobileSubmenu(mobileSubmenu === item.name ? null : item.name)}
-                                            className="flex items-center justify-between text-sm font-medium text-foreground py-2"
+                                            aria-expanded={mobileSubmenu === item.name}
+                                            className="flex min-h-11 w-full items-center justify-between text-sm font-medium text-foreground py-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                         >
                                             {item.name}
                                             <ChevronDown size={16} className={cn("transition-transform", mobileSubmenu === item.name ? "rotate-180" : "")} />

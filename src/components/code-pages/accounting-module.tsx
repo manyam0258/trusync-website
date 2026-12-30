@@ -164,11 +164,11 @@ const Page = () => {
                                 <div className="flex items-center gap-2 font-bold"><span className="text-slate-400">▼</span>{" "}{__t("s2.11", "Assets")}</div>
                                 <div className="pl-6 flex items-center gap-2"><span className="text-slate-400">▶</span>{" "}{__t("s2.12", "Current Assets")}</div>
                                 <div className="pl-6 flex items-center gap-2"><span className="text-slate-400">▼</span>{" "}{__t("s2.13", "Fixed Assets")}</div>
-                                <div className="pl-12 flex items-center gap-2 hover:bg-blue-50 p-1 rounded cursor-pointer transition-colors border-l-2 border-transparent hover:border-blue-500">
+                                <div className="pl-12 flex items-center gap-2 hover:bg-blue-50 p-1 rounded transition-colors border-l-2 border-transparent hover:border-blue-500">
                                     <FileText className="w-4 h-4 text-slate-400" />{" "}{__t("s2.14", "Buildings")}</div>
-                                <div className="pl-12 flex items-center gap-2 bg-blue-50 p-1 rounded cursor-pointer border-l-2 border-blue-500">
+                                <div className="pl-12 flex items-center gap-2 bg-blue-50 p-1 rounded border-l-2 border-blue-500">
                                     <FileText className="w-4 h-4 text-blue-600" />{" "}{__t("s2.15", "Electronic Equipment")}</div>
-                                <div className="pl-12 flex items-center gap-2 hover:bg-blue-50 p-1 rounded cursor-pointer transition-colors border-l-2 border-transparent hover:border-blue-500">
+                                <div className="pl-12 flex items-center gap-2 hover:bg-blue-50 p-1 rounded transition-colors border-l-2 border-transparent hover:border-blue-500">
                                     <FileText className="w-4 h-4 text-slate-400" />{" "}{__t("s2.16", "Furniture")}</div>
                                 <div className="flex items-center gap-2"><span className="text-slate-400">▶</span>{" "}{__t("s2.17", "Liabilities")}</div>
                                 <div className="flex items-center gap-2"><span className="text-slate-400">▶</span>{" "}{__t("s2.18", "Income")}</div>

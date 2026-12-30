@@ -65,7 +65,7 @@ export function HRSection() {
                         <motion.div
                             initial={{ width: 0 }}
                             whileInView={{ width: "100%" }}
-                            transition={{ duration: 1.5, ease: "easeInOut" }}
+                                                        transition={{ duration: 1.5, ease: "easeInOut" }}
                             className="h-full bg-orange-500"
                         />
                     </div>
@@ -76,6 +76,7 @@ export function HRSection() {
                                 key={idx}
                                 initial={{ opacity: 0, scale: 0.5 }}
                                 whileInView={{ opacity: 1, scale: 1 }}
+                                
                                 transition={{ delay: step.delay, type: "spring" }}
                                 viewport={{ once: true }}
                                 className="relative z-10 flex flex-col items-center text-center group cursor-default"

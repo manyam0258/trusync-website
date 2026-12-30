@@ -152,7 +152,7 @@ export function DpCardsSection({ block: b }: { block: { eyebrow?: string; headin
               ) : b.variant === 'compact' ? null : (
                 <div className="mb-5 flex items-start justify-between">
                   <IconTile name={it.icon} tone={tone} />
-                  {b.variant === 'numbered' && <span className={`font-mono text-xs ${dark ? 'text-slate-500' : 'text-slate-400'}`}>{num(i)}</span>}
+                  {b.variant === 'numbered' && <span className={`font-mono text-xs ${dark ? 'text-slate-500' : 'text-slate-500'}`}>{num(i)}</span>}
                 </div>
               )}
               <div className={b.variant === 'compact' ? 'flex items-start gap-4' : ''}>
@@ -257,13 +257,13 @@ export function DpCompareSection({ block: b }: { block: { eyebrow?: string; head
   return (
     <Shell theme="dark">
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} dark />
-      <div className="mb-3 hidden grid-cols-[1fr_auto_1fr] gap-6 px-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-400 md:grid">
+      <div className="mb-3 hidden grid-cols-[1fr_auto_1fr] gap-6 px-5 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500 md:grid">
         <span>{b.leftLabel}</span><span className="w-8" /><span>{b.rightLabel}</span>
       </div>
       <div className="space-y-3">
         {arr(b.rows).map((r, i) => (
           <div key={r.id ?? i} className={`${darkCard} grid items-center gap-4 p-5 md:grid-cols-[1fr_auto_1fr] md:gap-6`}>
-            <div><p className="font-semibold text-white">{r.problem}</p>{r.problemText && <p className="mt-1 text-sm text-slate-400">{r.problemText}</p>}</div>
+            <div><p className="font-semibold text-white">{r.problem}</p>{r.problemText && <p className="mt-1 text-sm text-slate-500">{r.problemText}</p>}</div>
             <span className="hidden h-8 w-8 items-center justify-center rounded-full bg-[#008DAA]/20 text-[#5EEAD4] md:flex"><ArrowRight className="h-4 w-4" /></span>
             <div>
               {r.url ? <Link href={r.url} className="font-semibold text-[#5EEAD4] hover:underline">{r.solution}</Link> : <p className="font-semibold text-[#5EEAD4]">{r.solution}</p>}
@@ -272,7 +272,7 @@ export function DpCompareSection({ block: b }: { block: { eyebrow?: string; head
           </div>
         ))}
       </div>
-      {b.note && <p className="mt-6 text-sm text-slate-400">{b.note}</p>}
+      {b.note && <p className="mt-6 text-sm text-slate-500">{b.note}</p>}
     </Shell>
   )
 }
@@ -338,13 +338,18 @@ export function DpRecordsSection({ block: b }: { block: { eyebrow?: string; head
       {arr(b.rows).length > 0 && (
         <MockWindow title="sentinel / reports / consent-records" className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
-            <div><p className="font-semibold text-[var(--dp-ink)]">{b.tableTitle}</p>{b.tableSubtitle && <p className="text-xs text-slate-500">{b.tableSubtitle}</p>}</div>
-            {b.tableButton && <span className="rounded-lg border border-[var(--dp-line)] px-3 py-1.5 text-xs font-semibold text-slate-700">{b.tableButton}</span>}
+            <div><p className="font-semibold text-[var(--dp-ink)]" id="dp-records-title">{b.tableTitle}</p>{b.tableSubtitle && <p className="text-xs text-slate-500">{b.tableSubtitle}</p>}</div>
+            {b.tableButton && <span aria-hidden="true" className="rounded-lg border border-[var(--dp-line)] px-3 py-1.5 text-xs font-semibold text-slate-700">{b.tableButton}</span>}
           </div>
-          <div className="overflow-x-auto p-5">
+          <div className="overflow-x-auto p-5" role="region" aria-labelledby="dp-records-title" tabIndex={0}>
             <table className="w-full min-w-[720px] text-left text-xs">
+<<<<<<< Updated upstream
               <thead className="text-xs uppercase tracking-wider text-slate-500">
                 <tr>{['Ref', 'Purpose', 'Detail', 'Channel', 'Status', 'Source', 'Notice', 'Time'].map((h) => <th key={h} className="border-b border-[var(--dp-line)] pb-2 pr-4 font-semibold">{h}</th>)}</tr>
+=======
+              <thead className="text-[10px] uppercase tracking-wider text-slate-500">
+                <tr>{['Ref', 'Purpose', 'Detail', 'Channel', 'Status', 'Source', 'Notice', 'Time'].map((h) => <th key={h} scope="col" className="border-b border-[var(--dp-line)] pb-2 pr-4 font-semibold">{h}</th>)}</tr>
+>>>>>>> Stashed changes
               </thead>
               <tbody>
                 {arr(b.rows).map((r, i) => (
@@ -382,7 +387,11 @@ export function DpHubSection({ block: b }: { block: { eyebrow?: string; heading?
       <SectionHead eyebrow={b.eyebrow} heading={b.heading} intro={b.intro} dark />
       <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div className={`${darkCard} p-5`}>
+<<<<<<< Updated upstream
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{b.topLabel}</p>
+=======
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">{b.topLabel}</p>
+>>>>>>> Stashed changes
           <HubRow items={b.top} />
           <div className="my-4 flex flex-col items-center">
             <span className="h-5 w-px bg-gradient-to-b from-transparent to-[#5EEAD4]" />
@@ -393,7 +402,11 @@ export function DpHubSection({ block: b }: { block: { eyebrow?: string; heading?
             <span className="h-5 w-px bg-gradient-to-b from-[#5EEAD4] to-transparent" />
           </div>
           <HubRow items={b.bottom} />
+<<<<<<< Updated upstream
           <p className="mt-3 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">{b.bottomLabel}</p>
+=======
+          <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500">{b.bottomLabel}</p>
+>>>>>>> Stashed changes
         </div>
         <div className="space-y-3">
           {arr(b.points).map((p, i) => (
@@ -418,7 +431,11 @@ export function DpWorkflowSection({ block: b }: { block: { eyebrow?: string; hea
         {steps.map((s, i) => (
           <li key={s.id ?? i} className={`${card} relative overflow-hidden p-4 ${i === 0 ? 'ring-2 ring-[#008DAA]/40' : ''}`}>
             <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#008DAA] to-[#0EA5C6]" aria-hidden />
+<<<<<<< Updated upstream
             <div className="mt-1 flex items-center justify-between"><IconTile name={s.icon} size="sm" /><span className="font-mono text-xs text-slate-400">{num(i)}</span></div>
+=======
+            <div className="mt-1 flex items-center justify-between"><IconTile name={s.icon} size="sm" /><span className="font-mono text-[11px] text-slate-500">{num(i)}</span></div>
+>>>>>>> Stashed changes
             <p className="mt-4 text-sm font-semibold text-[var(--dp-ink)]">{s.title}</p>
             {s.text && <p className="mt-1.5 text-xs leading-relaxed text-slate-500">{s.text}</p>}
             {s.code && <p className="mt-3 truncate rounded-md bg-[var(--dp-soft)] px-2 py-1 font-mono text-xs text-slate-500">{s.code}</p>}
@@ -450,7 +467,7 @@ export function DpResourcesSection({ block: b }: { block: { eyebrow?: string; he
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#008DAA]">{r.kind}</p>
                 <h3 className="mt-2 font-semibold text-[var(--dp-ink)]">{r.title}</h3>
                 {r.text && <p className="mt-2 text-sm text-slate-500">{r.text}</p>}
-                {r.meta && <p className="mt-3 text-xs text-slate-400">{r.meta}</p>}
+                {r.meta && <p className="mt-3 text-xs text-slate-500">{r.meta}</p>}
               </div>
             </article>
           )

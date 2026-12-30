@@ -72,7 +72,7 @@ export function PricingSection() {
 
                 {/* Deployment Options */}
                 <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-                    <div className="border border-blue-200 rounded-lg p-6 bg-blue-50/30 flex flex-col gap-2 text-left hover:bg-blue-50 transition-colors cursor-pointer">
+                    <div className="border border-blue-200 rounded-lg p-6 bg-blue-50/30 flex flex-col gap-2 text-left hover:bg-blue-50 transition-colors">
                         <div className="flex items-center gap-2 mb-2">
                             <Cloud className="text-blue-600 w-6 h-6" />
                             <h4 className="font-bold text-blue-900 text-lg">{__t("pricin-s1.11", "Frappe Cloud")}</h4>
@@ -80,7 +80,7 @@ export function PricingSection() {
                         <p className="text-slate-600 text-sm">{__t("pricin-s1.12", "Managed hosting, automated backups, one-click install.")}</p>
                     </div>
 
-                    <div className="border border-slate-200 rounded-lg p-6 bg-slate-50 flex flex-col gap-2 text-left hover:bg-slate-100 transition-colors cursor-pointer">
+                    <div className="border border-slate-200 rounded-lg p-6 bg-slate-50 flex flex-col gap-2 text-left hover:bg-slate-100 transition-colors">
                         <div className="flex items-center gap-2 mb-2">
                             <Server className="text-slate-600 w-6 h-6" />
                             <h4 className="font-bold text-slate-900 text-lg">{__t("pricin-s1.13", "Self-Hosted")}</h4>

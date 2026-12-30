@@ -81,6 +81,7 @@ export function InsightsSection() {
                                 <motion.div
                                     initial={{ scale: 0 }}
                                     whileInView={{ scale: 1 }}
+                                    viewport={{ once: true }}
                                     transition={{ delay: 0.4 }}
                                     className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-20 bg-white border border-slate-300 shadow-lg rounded-sm flex flex-col items-center justify-center z-20"
                                 >
@@ -110,6 +111,7 @@ export function InsightsSection() {
                                 <motion.div
                                     initial={{ opacity: 0, x: -10, y: 10 }}
                                     whileInView={{ opacity: 1, x: 0, y: 0 }}
+                                    viewport={{ once: true }}
                                     transition={{ delay: 1, repeat: Infinity, repeatType: "reverse", duration: 1.5 }}
                                     className="absolute left-[45%] top-[60%] z-30"
                                 >
@@ -118,6 +120,7 @@ export function InsightsSection() {
                                 <motion.div
                                     initial={{ opacity: 0, x: 10, y: 10 }}
                                     whileInView={{ opacity: 1, x: 0, y: 0 }}
+                                    viewport={{ once: true }}
                                     transition={{ delay: 1.2, repeat: Infinity, repeatType: "reverse", duration: 1.5 }}
                                     className="absolute right-[45%] top-[65%] z-30"
                                 >
@@ -143,8 +146,8 @@ function Panel({ title, titleColor, borderColor, children, delay }: any) {
         <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay }}
             viewport={{ once: true }}
+            transition={{ delay }}
             className={`border rounded-xl p-8 bg-white shadow-sm hover:shadow-md transition-shadow ${borderColor}`}
         >
             <h3 className={`text-2xl font-bold mb-6 text-center ${titleColor}`}>{title}</h3>
@@ -169,6 +172,7 @@ function FolderIcon({ className, delay }: any) {
         <motion.div
             initial={{ scale: 0 }}
             whileInView={{ scale: 1 }}
+            viewport={{ once: true }}
             transition={{ delay }}
             className={`absolute w-10 h-8 bg-slate-500 rounded-sm flex items-center justify-center opacity-80 ${className}`}
         >

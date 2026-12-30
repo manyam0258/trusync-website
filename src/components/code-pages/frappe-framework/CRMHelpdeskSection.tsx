@@ -113,7 +113,7 @@ function KanbanColumn({ title, color, cards }: any) {
 
 function InboxItem({ id, subject, priority, status }: any) {
     return (
-        <div className="flex items-center gap-2 text-xs py-2 border-b border-slate-50 last:border-0 hover:bg-slate-50 px-1 rounded cursor-pointer">
+        <div className="flex items-center gap-2 text-xs py-2 border-b border-slate-50 last:border-0 hover:bg-slate-50 px-1 rounded">
             <input type="checkbox" className="rounded border-slate-300" />
             <span className="text-slate-400 w-10">{id}</span>
             <span className="text-slate-700 flex-1 truncate">{subject}</span>

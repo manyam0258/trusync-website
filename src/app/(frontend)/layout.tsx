@@ -48,7 +48,7 @@ export default async function RootLayout({
 }>) {
   const brand = await siteBranding();
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth motion-reduce:scroll-auto">
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased font-sans flex flex-col min-h-screen`}
       >

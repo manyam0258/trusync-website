@@ -6,7 +6,7 @@ type Cat = { id: number | string; title?: string | null; slug?: string | null }
 export function CategoryNav({ categories, activeSlug }: { categories: Cat[]; activeSlug?: string }) {
   if (!categories.length) return null
   const chip = (active: boolean) =>
-    `rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+    `inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
       active ? 'border-primary bg-primary text-white' : 'border-slate-200 text-slate-700 hover:bg-slate-50'
     }`
   return (

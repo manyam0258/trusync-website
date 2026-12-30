@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
 import { motion } from "framer-motion";
-import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
 import { submitContactForm } from "@/app/actions/contact";
 import { useState } from "react";
 import { Toast } from "@/components/ui/Toast";
@@ -311,7 +311,7 @@ export function Contact({ heading }: { heading?: string } = {}) {
                 {/* Confirmation of Non-Repudiation Receipt */}
                 {sealedReceipt && (
                   <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-lg text-sm">
-                    <strong>✅ Compliance Proof Sealed:</strong>
+                    <strong className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-green-600" aria-hidden /> Compliance Proof Sealed:</strong>
                     <div className="mt-2">Principal ID: <code>{sealedReceipt.principal_id || 'N/A'}</code></div>
                     {sealedReceipt.consent_receipt && (
                       <div className="mt-1">Proof Hash: <code>{sealedReceipt.consent_receipt.proof_hash?.substring(0, 24) || 'N/A'}...</code></div>

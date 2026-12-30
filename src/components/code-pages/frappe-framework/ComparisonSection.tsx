@@ -57,6 +57,7 @@ export function ComparisonSection() {
                                         key={i}
                                         initial={{ opacity: 0, scale: 0 }}
                                         whileInView={{ opacity: 1, scale: 1 }}
+                                        viewport={{ once: true }}
                                         transition={{ delay: i * 0.05 }}
                                         className={`w-8 h-8 rounded-sm ${i % 2 === 0 ? 'bg-blue-600' : 'bg-blue-200'}`}
                                     />

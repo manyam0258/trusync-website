@@ -60,11 +60,11 @@ export function ArchitectureSection() {
                         viewport={{ once: true }}
                         className="relative bg-indigo-900 text-white p-8 rounded-xl shadow-xl mx-4 md:mx-0 border-b-8 border-indigo-950"
                     >
-                        <div className="absolute -left-32 top-1/2 -translate-y-1/2 text-sm text-slate-600 hidden lg:block w-28 text-right">
+                        <div className="absolute -left-4 xl:-left-32 top-1/2 -translate-y-1/2 text-sm text-slate-600 hidden lg:block w-28 text-right">
                             <strong>{__t("archit-s1.14", "Rapid Development:")}</strong><br />{__t("archit-s1.15", "Metadata-driven architecture.")}<div className="absolute right-[-20px] top-1/2 w-4 h-[1px] bg-slate-400"></div>
                         </div>
 
-                        <div className="absolute -left-32 bottom-4 text-sm text-slate-600 hidden lg:block w-28 text-right">
+                        <div className="absolute -left-4 xl:-left-32 bottom-4 text-sm text-slate-600 hidden lg:block w-28 text-right">
                             <strong>{__t("archit-s1.16", "Connectivity:")}</strong><br />{__t("archit-s1.17", "Built-in REST API, Auth, DB Abstraction.")}<div className="absolute right-[-20px] top-1/2 w-4 h-[1px] bg-slate-400"></div>
                         </div>
 

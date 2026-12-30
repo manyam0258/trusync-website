@@ -29,7 +29,7 @@ const StickyCTA = () => {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className="fixed bottom-0 left-0 right-0 z-50 p-4 pb-6 bg-white border-t border-slate-200 shadow-2xl lg:hidden"
+                    className="fixed bottom-0 left-0 right-0 z-40 p-4 pb-6 bg-white border-t border-slate-200 shadow-2xl lg:hidden"
                 >
                     <div className="container mx-auto flex items-center justify-between gap-4">
                         <div className="text-sm font-medium text-slate-800 hidden sm:block">

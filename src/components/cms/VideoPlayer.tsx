@@ -60,7 +60,7 @@ export function VideoPlayer({ value, className = '' }: { value: VideoValue; clas
       {value.caption && <figcaption className="mt-2 text-sm text-slate-600">{value.caption}</figcaption>}
       {value.transcript && (
         <details className="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-base">
-          <summary className="cursor-pointer font-semibold text-slate-900">Read the transcript</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-slate-900">Read the transcript</summary>
           <p className="mt-3 whitespace-pre-line text-slate-600">{value.transcript}</p>
         </details>
       )}

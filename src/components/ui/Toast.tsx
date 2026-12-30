@@ -38,7 +38,7 @@ export function Toast({
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 20, scale: 0.95 }}
                     transition={{ type: "spring", duration: 0.5 }}
-                    className="fixed bottom-6 right-6 z-50 flex items-center gap-4 px-6 py-4 bg-white rounded-xl shadow-2xl border border-slate-100 max-w-sm"
+                    className="fixed bottom-6 right-6 z-[70] flex items-center gap-4 px-6 py-4 bg-white rounded-xl shadow-2xl border border-slate-100 max-w-sm"
                     role="alert"
                 >
                     <div className={`shrink-0 ${type === "success" ? "text-green-500" : "text-red-500"}`}>
@@ -52,8 +52,10 @@ export function Toast({
                         <p className="text-sm font-semibold text-slate-800">{message}</p>
                     </div>
                     <button
+                        type="button"
+                        aria-label="Dismiss notification"
                         onClick={onClose}
-                        className="shrink-0 p-1 hover:bg-slate-100 rounded-full transition-colors text-slate-400 hover:text-slate-600"
+                        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center p-1 hover:bg-slate-100 rounded-full transition-colors text-slate-500 hover:text-slate-700"
                     >
                         <X className="w-4 h-4" />
                     </button>

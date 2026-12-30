@@ -26,7 +26,7 @@ export function Footer({ logo }: { logo?: BrandImage | null }) {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold text-white mb-4">Services</h3>
+                        <h2 className="font-semibold text-white mb-4">Services</h2>
                         <ul className="space-y-2 text-sm text-slate-400">
                             <li><Link href="#services" className="hover:text-primary transition-colors">ERPNext Modules</Link></li>
                             <li><Link href="#" className="hover:text-primary transition-colors">Product Engineering</Link></li>
@@ -36,7 +36,7 @@ export function Footer({ logo }: { logo?: BrandImage | null }) {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold text-white mb-4">Company</h3>
+                        <h2 className="font-semibold text-white mb-4">Company</h2>
                         <ul className="space-y-2 text-sm text-slate-400">
                             <li><Link href="#about" className="hover:text-primary transition-colors">About Us</Link></li>
                             <li><Link href="#industries" className="hover:text-primary transition-colors">Industries</Link></li>
@@ -47,7 +47,7 @@ export function Footer({ logo }: { logo?: BrandImage | null }) {
                     </div>
 
                     <div>
-                        <h3 className="font-semibold text-white mb-4">Contact</h3>
+                        <h2 className="font-semibold text-white mb-4">Contact</h2>
                         <ul className="space-y-3 text-sm text-slate-400">
                             <li className="flex items-start gap-2">
                                 <MapPin size={16} className="mt-1 shrink-0 text-primary" />
@@ -64,13 +64,18 @@ export function Footer({ logo }: { logo?: BrandImage | null }) {
                         </ul>
                     </div>
                 </div>
-                <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+                <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
                     <p>© 2025 TRUSYNC TECHNOLOGIES LLP. All rights reserved.</p>
+<<<<<<< Updated upstream
                     <div className="flex gap-4">
                         <Link href="#" className="hover:text-white transition-colors"><Linkedin size={20} /></Link>
                         <Link href="#" className="hover:text-white transition-colors"><Twitter size={20} /></Link>
                         <Link href="#" className="hover:text-white transition-colors"><Facebook size={20} /></Link>
                         <Link href="#" className="hover:text-white transition-colors"><Instagram size={20} /></Link>
+=======
+                    <div className="flex gap-2">
+                        <a href="https://www.linkedin.com/company/trusync-technologies-llp/" aria-label="TruSync on LinkedIn" className="flex min-h-11 min-w-11 items-center justify-center hover:text-white transition-colors"><Linkedin size={20} aria-hidden /></a>
+>>>>>>> Stashed changes
                     </div>
                 </div>
             </Container>

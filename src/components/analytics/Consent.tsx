@@ -94,14 +94,14 @@ export function Analytics({ posthogKey, posthogHost }: { posthogKey: string; pos
         <button
           type="button"
           onClick={() => decide('denied')}
-          className="rounded-full border border-slate-300 px-5 py-2 font-semibold text-slate-700 hover:bg-slate-50"
+          className="inline-flex min-h-11 items-center rounded-full border border-slate-300 px-5 py-2 font-semibold text-slate-700 hover:bg-slate-50"
         >
           Decline
         </button>
         <button
           type="button"
           onClick={() => decide('granted')}
-          className="rounded-full bg-primary px-5 py-2 font-semibold text-white hover:opacity-90"
+          className="inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 font-semibold text-white hover:opacity-90"
         >
           Accept
         </button>

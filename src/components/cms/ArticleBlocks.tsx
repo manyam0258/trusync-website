@@ -71,7 +71,7 @@ export function ArticleAccordion({ items, openFirst }: { items?: { id?: string; 
     <div className="space-y-3">
       {(items ?? []).map((item, i) => (
         <details key={item.id ?? i} open={openFirst && i === 0} className="rounded-xl border border-slate-200 bg-white p-5">
-          <summary className="cursor-pointer font-semibold text-slate-900">{item.title}</summary>
+          <summary className="flex min-h-11 cursor-pointer items-center font-semibold text-slate-900">{item.title}</summary>
           <p className="mt-3 whitespace-pre-line text-slate-600">{item.body}</p>
         </details>
       ))}

@@ -480,7 +480,7 @@ export default function HRPayrollPage() {
                                             </div>
                                         </div>
 
-                                        <div className="w-48 h-48 rounded-full bg-blue-500 shadow-lg shadow-blue-200 flex items-center justify-center mb-8 relative z-10 cursor-pointer hover:scale-105 transition-transform">
+                                        <div className="w-48 h-48 rounded-full bg-blue-500 shadow-lg shadow-blue-200 flex items-center justify-center mb-8 relative z-10 hover:scale-105 transition-transform">
                                             <span className="text-white text-xl font-bold">{__t("s7.3", "Check-in")}</span>
                                         </div>
                                         <p className="text-2xl font-bold text-slate-800 mb-2">{__t("s7.4", "09:02 AM")}</p>
@@ -855,7 +855,7 @@ export default function HRPayrollPage() {
                                 </div>
 
                                 {/* Bottom: Output */}
-                                <div className="bg-white border-2 border-slate-200 p-6 rounded-2xl w-full flex items-center justify-between shadow-sm group hover:border-blue-500 transition-colors cursor-pointer">
+                                <div className="bg-white border-2 border-slate-200 p-6 rounded-2xl w-full flex items-center justify-between shadow-sm group hover:border-blue-500 transition-colors">
                                     <div className="flex items-center gap-4">
                                         <div className="bg-blue-100 p-3 rounded-lg text-blue-600">
                                             <FileSpreadsheet size={24} />
@@ -938,8 +938,8 @@ export default function HRPayrollPage() {
                         <div className="lg:w-1/2 relative flex justify-center">
                             {/* Polished Radar Chart Card */}
                             <motion.div
-                                initial={{ opacity: 0, zoom: 0.9 }}
-                                whileInView={{ opacity: 1, zoom: 1 }}
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 className="bg-white p-10 rounded-[2rem] shadow-2xl border border-slate-100 relative"
                             >
@@ -1012,11 +1012,11 @@ export default function HRPayrollPage() {
                                         <h5 className="font-bold text-slate-800 text-sm">{__t("s13.16", "Training Calendar")}</h5>
                                     </div>
                                     <div className="space-y-3 text-xs">
-                                        <div className="flex justify-between items-center group cursor-pointer">
+                                        <div className="flex justify-between items-center group">
                                             <span className="text-slate-600 group-hover:text-blue-600 transition-colors">{__t("s13.17", "Leadership")}</span>
                                             <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">{__t("s13.18", "Oct 12")}</span>
                                         </div>
-                                        <div className="flex justify-between items-center group cursor-pointer">
+                                        <div className="flex justify-between items-center group">
                                             <span className="text-slate-600 group-hover:text-blue-600 transition-colors">{__t("s13.19", "Python Adv")}</span>
                                             <span className="bg-blue-100 text-blue-700 px-2 py-0.5 rounded font-bold">{__t("s13.20", "Nov 05")}</span>
                                         </div>
@@ -1036,7 +1036,7 @@ export default function HRPayrollPage() {
                 </div>
 
                 <div className="container mx-auto px-4 overflow-x-auto pb-12">
-                    <div className="flex gap-8 justify-center min-w-max md:min-w-0">
+                    <div className="flex gap-8 justify-start lg:justify-center min-w-max md:min-w-0 px-1">
                         {/* Phone 1: Dashboard */}
                         <div className="relative border-gray-800 dark:border-gray-800 bg-gray-800 border-[10px] rounded-[2rem] h-[500px] w-[260px] shadow-xl">
                             <div className="rounded-[1.5rem] overflow-hidden w-full h-full bg-slate-50 flex flex-col pt-8 relative">
